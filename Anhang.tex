@@ -1,0 +1,640 @@
+\chapter{Anhang: Code Listings}
+\subsubsection{Parser zur Modellbildung}
+
+\begin{lstlisting}[caption=Parser zur Modellbildung, language=Python]
+import subprocess
+import re
+from jira import JIRA 
+import os
+import getpass
+import json
+
+os.chdir(os.path.abspath('C:\\Users\\s.mauritz\\Desktop\\BA\\CodesysSpV3'))
+
+ComponentList = []
+
+
+class Component:
+    def __init__(self, name):
+        self.name = name                    #str
+        self.timesChanged = 0               #int
+        self.authors = []                   #list
+        self.numberOfAuthors = 0            #int
+        self.numberOfBugs = 0               #int
+        self.path = 0                       #str
+        self.LOC = 0                        #int
+        self.CycCompl = 0.0                 #float
+        pass
+
+
+def addComponentToList(file, author, path):
+    newCommit = Component(file)
+    newCommit.timesChanged = newCommit.timesChanged + 1
+    newCommit.authors.append(author)
+    newCommit.numberOfAuthors = 1
+    newCommit.path = path
+    ComponentList.append(newCommit)
+    return newCommit
+
+def getJiraApiToken():
+    jat = "JIRA_API_TOKEN"
+    if jat not in  os.environ:
+        return getpass.getpass("please enter JIRA_API_TOKEN (or set it as env var):")
+
+    return os.environ[jat]
+
+
+def getBugList():
+    buglist = []
+    token = getJiraApiToken()
+    jira = JIRA(server = "https://jira-intern.codesys.com", token_auth=token)
+    project = 'CDS'
+    Version = '"V3.5 SP18"'
+
+    bugsInSP18 = jira.search_issues('project = {} AND issuetype in (Bug,Regression) AND status in (Resolved, Closed) AND affectedVersion = {} AND fixVersion in ("V3.5 SP18", "V3.5 SP19", "V3.5 SP20")'.format(project,Version), maxResults=1000)
+    for bugInSP18 in bugsInSP18:
+        buglist.append(bugInSP18.key)       
+    return buglist
+
+
+def getCommandOutput(cmd, splitToken):
+    OutputLines = []
+
+    r = subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+    OutputLines = str(r.stdout).replace("\\r", "").split(splitToken)
+    OutputLines = list(filter(None,OutputLines))
+    return OutputLines
+
+
+def checkBug(component, buglist,issueId):
+    for bug in buglist:                                        #check buglist
+        if issueId == bug:
+            component.numberOfBugs = component.numberOfBugs + 1
+
+def getMetricsList():
+    SP17 = "34285:37351"                    # revision ranges for different servicepacks
+    SP18 = "37352:39362"    #39362
+    issueId = 0
+    SvnLogLines = getCommandOutput('svn log -v -r {}'.format(SP18),"\\n")
+    SvnLogLines[0] = SvnLogLines[0].replace("b'",'')        # remove leading b' from byte conversion]
+
+    buglist = getBugList() 
+    start = True
+    FilesChangedCurrentRevision = []
+    PathListCurrentRevision = []
+
+    for line in SvnLogLines:
+        if line.startswith("-------"):
+            if start:                                                               #skips first line
+                start = False
+                continue
+            for file in FilesChangedCurrentRevision:
+                entryfound = False
+                for component in ComponentList:                                     #check if file was found already
+                    if file == component.name:
+                        entryfound = True                               
+                        if author not in component.authors:                         #check author list          
+                            component.authors.append(author)
+                            component.numberOfAuthors = component.numberOfAuthors + 1
+                        checkBug(component,buglist,issueId)
+                        component.timesChanged = component.timesChanged + 1 
+                        break   
+                if not entryfound:
+                    newComp = addComponentToList(file, author, PathListCurrentRevision[FilesChangedCurrentRevision.index(file)])
+                    checkBug(newComp, buglist, issueId)
+            FilesChangedCurrentRevision.clear()
+            author = ''
+            PathListCurrentRevision.clear()
+            issueId = ''    
+        elif(re.search("(r[0-9]+)[^a-z]+([a-z].[a-z]+)[^\n]+", line)):  #r33545 | u.meyer | 2020-01-17 07:52:41 +100 (Fr, 17 Jan 2020) | 1 line -> get the author
+            author = re.search("[a-z].[a-z]+",line).group()                         # saves author in target
+        elif(re.search("\\s+([M|A|D])\\s[/\\w]+[/]+([\\w]+.c$)",line)):       
+            fileName = re.search("[\\w]+.c$", line).group()
+            path = re.search("(/.+)", line).group()                       # save names of changed files 
+            PathListCurrentRevision.append(path)
+            FilesChangedCurrentRevision.append(fileName)
+        elif(re.search("([A-Z]+-[0-9]+)[\\s|:][^\n]+",line)):
+            issueId = re.search("([A-Z]+-[0-9]+)",line).group()
+        else:
+            continue
+
+    FilesChangedCurrentRevision.clear()
+
+    #commits der sp19 - sp20 auslesen fuer bugfixes -> bugfix in sp 18 wurde bereits ausgelesen
+    bugLines = getCommandOutput('svn log -v -r 39362:45663',"\\n")
+    Filecounter = 0
+    start = True
+    for line in bugLines:
+        if line.startswith("-------"):
+            if start:                                                               #skips first line
+                start = False
+                continue
+            for file in FilesChangedCurrentRevision:
+                for component in ComponentList:                                     #check if file was found already
+                    if file == component.name:
+                        checkBug(component,buglist,issueId)
+                        break
+            FilesChangedCurrentRevision.clear()
+            author = ''
+            issueId = ''
+        elif(re.search("([M|A|D])\\s[/\\w]+[/]+([\\w]+.c$)",line)):       
+            fileName = re.search("[\\w]+.c$", line).group()                       # save names of changed files 
+            FilesChangedCurrentRevision.append(fileName)
+            Filecounter = Filecounter +1
+        elif(re.search("([A-Z]+-[0-9]+)[\\s|:][^\n]+",line)):
+            issueId = re.search("([A-Z]+-[0-9]+)",line).group()
+        else:
+            continue
+
+    for component in ComponentList:
+        if component.numberOfBugs >=1:
+            component.numberOfBugs = 1
+
+    #---codemetrics---
+        component.path = component.path.replace("/trunk","C:/Users/s.mauritz/Desktop/BA/V3.5.18.0")
+        cmdMet = ("lizard {}".format(component.path))
+        MetLines = getCommandOutput(cmdMet,"===========================") 
+        temp3 = MetLines[2].split("\\n")
+        for metline in temp3:
+            if(re.search("\\s+[0-9]+\\s+[0-9]+.[0-9]+\\s+[0-9]+.[0-9]+\\s+[0-9]+.[0-9]+\\s+[0-9]+\\s+[^\\s]+",metline)):
+                temp2 = metline.split("   ")
+                temp2 = list(filter(None,temp2))
+                component.LOC = int(temp2[0].replace(" ",""))            #re.search("^\\s+([0-9]+)",metline).group()
+                component.CycCompl = float(temp2[2].replace(" ",""))      #re.search("[0-9]*\.[0-9]+.",metline).group()
+                
+                break      
+        if(component.CycCompl == 0.0):
+            component.CycCompl = 1
+    #print("\nfound {}  bugs in {} out of {} .c Files".format(bugcounter,len(namelist),len(ComponentList)))
+    f = open("metriclist.json","w")
+    json.dump(ComponentList,f,default = lambda x: x.__dict__)
+    f.close()
+    return 0
+\end{lstlisting}
+\newpage
+\subsubsection{Python File zu Analyse- und Testzwecken}
+
+\begin{lstlisting}[language=Python,style=Python,caption=Python File zu Analyse- und Testzwecken]
+    import numpy as np
+    import json
+    import pandas as pd
+    import statistics as stat
+    import math
+    
+    def getTestData(index,fold,ComponentList):
+        listofparts = np.array_split(ComponentList,fold)
+        testdata = listofparts[index]
+        return list(testdata)
+        
+    def getTrainingData(index,fold,ComponentList):
+        trainingdata = []
+    
+        if fold<=1:
+            return ComponentList
+        listofparts = np.array_split(ComponentList,fold)            #fold = anzahl der teile
+        listofparts = [list(part) for part in listofparts]
+        listofparts.pop(index)
+        for array in listofparts:
+            for element in array:
+                trainingdata.append(element)
+        return trainingdata
+    
+    def getComponentList():
+        f=open("metriclist.json","r")
+        ComponentList = json.loads(f.read())
+        f.close()
+        return ComponentList
+    
+    def trainNumberOfCommits():
+        ComponentList = getComponentList()
+        df = pd.DataFrame(ComponentList)
+        df = df.drop(columns=['authors','path','numberOfAuthors','LOC','CycCompl'])
+        
+        for i in range(df['timesChanged'].max()): 
+            totalFiles = len(df[df['timesChanged']==i+1]) 
+            buggyFiles = len(df[(df['timesChanged']==i+1) & (df['numberOfBugs']>0)])
+            
+            #Daten werden hier extrahiert und in Excel + online tool eingefuegt zu werden um lineare& logistische Regressionsfunktion zu erhalten
+            #print("i={} Anz={} buggy={} clean={} ratio={}".format(i+1, len(df[df['timesChanged']==i+1]),len(df[(df['timesChanged']==i+1) & (df['numberOfBugs']>0)]),len(df[(df['timesChanged']==i+1) & (df['numberOfBugs']==0)]),buggyFiles/totalFiles)) 
+    
+    def testNoCLin():
+        ComponentList = getComponentList()
+        testdf = pd.DataFrame(ComponentList)
+        testdf = testdf.drop(columns=['authors','path','numberOfAuthors','LOC','CycCompl'])
+        testdf['Estim'] = 0
+    
+        for i in range(len(testdf)):
+            # lineare regressionsfkt resultierend aus der linreg in excel
+            estimated = 0.469817841 + 0.007066778 * testdf.iloc[i]['timesChanged']
+    
+            #print(f'file {testdf.iloc[i]['name']} is estimated to be buggy with a probability of {estimated}')
+            if (estimated >= 0.5):
+                testdf.at[i,'Estim'] = 1
+            else:
+                testdf.at[i, 'Estim'] = 0
+    
+            #print(testdf.iloc[i])
+        return testdf  
+    
+    def testNoCLog():
+        ComponentList = getComponentList()
+        testdf = pd.DataFrame(ComponentList)
+        testdf = testdf.drop(columns=['authors','path','numberOfAuthors','LOC','CycCompl'])
+        testdf['Estim'] = 0
+    
+        for i in range(len(testdf)):
+            # logistische regressionsfkt resultierend aus der logreg vom onlinetool
+            estimated = (1)/(1+ math.exp(-(-2.1393+0.1877*testdf.iloc[i]['timesChanged'])))
+    
+            #print(f'file {testdf.iloc[i]['name']} is estimated to be buggy with a probability of {estimated}')
+            if (estimated >= 0.5):
+                testdf.at[i, 'Estim'] = 1
+            else:
+                testdf.at[i, 'Estim'] = 0
+    
+            #print(testdf.iloc[i])
+        return testdf  
+    
+    def getStats(InputDf):
+        truepositive = 0
+        falsenegative = 0
+        truenegative = 0
+        falsepositive = 0
+    
+        for i in range(len(InputDf)):
+    
+            if (InputDf.iloc[i]['numberOfBugs']==1):
+                if(InputDf.iloc[i]['Estim']==1):
+                    truepositive += 1
+                else:
+                    falsenegative += 1
+            else:
+                if(InputDf.iloc[i]['Estim']==1):
+                    falsepositive += 1
+                else:
+                    truenegative += 1
+    
+    
+        print(f'tp{truepositive} fn{falsenegative} tn{truenegative} fp{falsepositive} richtig{truenegative+truepositive} falsch{falsenegative+falsepositive}  test{truenegative+truepositive+falsenegative+falsepositive}')
+    
+    def trainAuthors():
+        ComponentList = getComponentList()
+        df = pd.DataFrame(ComponentList)
+        df = df.drop(columns=['authors','path','LOC','CycCompl','timesChanged'])
+    
+        for i in range(df['numberOfAuthors'].max()): 
+            totalFiles = len(df[df['numberOfAuthors']==i+1]) 
+            buggyFiles = len(df[(df['numberOfAuthors']==i+1) & (df['numberOfBugs']>0)])
+    
+            #Daten extraheieren
+            #print("i={} Anz={} buggy={} clean={} ratio={}".format(i+1, len(df[df['numberOfAuthors']==i+1]),len(df[(df['numberOfAuthors']==i+1) & (df['numberOfBugs']>0)]),len(df[(df['numberOfAuthors']==i+1) & (df['numberOfBugs']==0)]),buggyFiles/totalFiles)) 
+    
+    def testNoALin():
+        ComponentList = getComponentList()
+        testdf = pd.DataFrame(ComponentList)
+        testdf = testdf.drop(columns=['authors','path','timesChanged','LOC','CycCompl'])
+        testdf['Estim'] = 0
+    
+        for i in range(len(testdf)):    
+            estimated = -0.019535714 + 0.136035714 * testdf.iloc[i]['numberOfAuthors']
+    
+            if (estimated >= 0.5):
+                testdf.at[i,'Estim'] = 1
+            else:
+                testdf.at[i, 'Estim'] = 0
+    
+            #print(testdf.iloc[i])
+        return testdf
+    
+    def testNoALog():
+        ComponentList = getComponentList()
+        testdf = pd.DataFrame(ComponentList)
+        testdf = testdf.drop(columns=['authors','path','timesChanged','LOC','CycCompl'])
+        testdf['Estim'] = 0
+    
+        for i in range(len(testdf)):
+            # logistische regressionsfkt resultierend aus der logreg vom onlinetool
+            estimated = (1)/(1+ math.exp(-(-2.8208+0.7392*testdf.iloc[i]['numberOfAuthors'])))
+    
+            #print(f'file {testdf.iloc[i]['name']} is estimated to be buggy with a probability of {estimated}')
+            if (estimated >= 0.5):
+                testdf.at[i, 'Estim'] = 1
+            else:
+                testdf.at[i, 'Estim'] = 0
+    
+            #print(testdf.iloc[i])
+        return testdf  
+    
+    def trainLOC():
+        ComponentList = getComponentList()
+        df = pd.DataFrame(ComponentList)
+        df = df.drop(columns=['authors','CycCompl','numberOfAuthors','timesChanged','path'])
+        test = 0
+    
+        for i in range(round(df['LOC'].max()/500)):
+            i*=500
+            totalFiles = len(df[(df['LOC']>=i) & (df['LOC']<i+500)]) 
+            buggyFiles = len(df[(df['LOC']>=i) & (df['LOC']<i+500) & (df['numberOfBugs']>0)])
+            cleanFiles = len(df[(df['LOC']>=i) & (df['LOC']<i+500) & (df['numberOfBugs']==0)])
+    
+            if totalFiles == 0:
+                continue
+            test += totalFiles
+            #Daten extraheieren
+            print("i={} Anz={} buggy={} clean={} ratio={}".format(i,  totalFiles, buggyFiles, cleanFiles,buggyFiles/totalFiles)) 
+        print(f'total:{test}')
+        
+    def testLOClin():
+        ComponentList = getComponentList()
+        testdf = pd.DataFrame(ComponentList)
+        testdf = testdf.drop(columns=['authors','path','timesChanged','numberOfAuthors','CycCompl'])
+        testdf['Estim'] = 0
+    
+        for i in range(len(testdf)):    
+            estimated = 0.691164454 + -0.008613909 * (testdf.iloc[i]['LOC']/1000)
+    
+            if (estimated >= 0.5):
+                testdf.at[i,'Estim'] = 1
+            else:
+                testdf.at[i, 'Estim'] = 0
+    
+            #print(testdf.iloc[i])
+        return testdf
+    
+    def testLOClog():
+        ComponentList = getComponentList()
+        testdf = pd.DataFrame(ComponentList)
+        testdf = testdf.drop(columns=['authors','path','timesChanged','numberOfAuthors','CycCompl'])
+        testdf['Estim'] = 0
+    
+        for i in range(len(testdf)):    
+    
+            estimated = (1)/(1+ math.exp(-(-1.64+0.08*(testdf.iloc[i]['LOC']/1000))))
+            
+            if (estimated >= 0.5):
+                testdf.at[i,'Estim'] = 1
+            else:
+                testdf.at[i, 'Estim'] = 0
+    
+            #print(testdf.iloc[i])
+        return testdf
+    
+    def trainAdjustedLOC():
+        ComponentList = getComponentList()
+        del ComponentList[394], ComponentList[215], ComponentList[214]
+        df = pd.DataFrame(ComponentList)
+        df = df.drop(columns=['authors','CycCompl','numberOfAuthors','timesChanged','path'])
+        test=0
+    
+        for i in range(round(df['LOC'].max()/500)):
+            i*=500
+            totalFiles = len(df[(df['LOC']>=i) & (df['LOC']<i+500)]) 
+            buggyFiles = len(df[(df['LOC']>=i) & (df['LOC']<i+500) & (df['numberOfBugs']>0)])
+            cleanFiles = len(df[(df['LOC']>=i) & (df['LOC']<i+500) & (df['numberOfBugs']==0)])
+    
+            if totalFiles == 0:
+                continue
+            test += totalFiles
+            #Daten extraheieren
+            print("i={} Anz={} buggy={} clean={} ratio={}".format(i,  totalFiles, buggyFiles, cleanFiles,buggyFiles/totalFiles)) 
+        #print(f'total:{test}')
+    
+    def testadjLOClin():
+        ComponentList = getComponentList()
+        testdf = pd.DataFrame(ComponentList)
+        testdf = testdf.drop(columns=['authors','path','timesChanged','numberOfAuthors','CycCompl'])
+        testdf['Estim'] = 0
+    
+        for i in range(len(testdf)):    
+            estimated = 0.250922826 + 0.105165217 * (testdf.iloc[i]['LOC']/1000)
+    
+            if (estimated >= 0.5):
+                testdf.at[i,'Estim'] = 1
+            else:
+                testdf.at[i, 'Estim'] = 0
+    
+            #print(testdf.iloc[i])
+        return testdf
+    
+    def testadjLOClog():
+        ComponentList = getComponentList()
+        testdf = pd.DataFrame(ComponentList)
+        testdf = testdf.drop(columns=['authors','path','timesChanged','numberOfAuthors','CycCompl'])
+        testdf['Estim'] = 0
+    
+        for i in range(len(testdf)):    
+    
+            estimated = (1)/(1+ math.exp(-(-2.53+1.17*(testdf.iloc[i]['LOC']/1000))))
+            
+            if (estimated >= 0.5):
+                testdf.at[i,'Estim'] = 1
+            else:
+                testdf.at[i, 'Estim'] = 0
+    
+            #print(testdf.iloc[i])
+        return testdf
+    
+    def trainCycCompl():
+        ComponentList = getComponentList()
+        df = pd.DataFrame(ComponentList)
+        df = df.drop(columns=['authors','numberOfAuthors','LOC','timesChanged','path'])
+        for i in range(round(df['CycCompl'].max())):
+    
+            totalFiles = len(df[(df['CycCompl']>=i - 0.5) & (df['CycCompl']<i+0.5)])
+            buggyFiles = len(df[(df['CycCompl']>=i - 0.5) & (df['CycCompl']<i+0.5) & (df['numberOfBugs']>0)])
+            cleanFiles = len(df[(df['CycCompl']>=i - 0.5) & (df['CycCompl']<i+0.5) & (df['numberOfBugs']==0)])
+           
+            if totalFiles==0:
+                continue
+            print("i={} Anz={} buggy={} clean={} ratio={}".format(i,  totalFiles, buggyFiles, cleanFiles,buggyFiles/totalFiles)) 
+       
+    def testCycComplin():
+        ComponentList = getComponentList()
+        testdf = pd.DataFrame(ComponentList)
+        testdf = testdf.drop(columns=['authors','numberOfAuthors','LOC','timesChanged','path'])
+        testdf['Estim'] = 0
+    
+        for i in range(len(testdf)):    
+            estimated = 0.080340452 + 0.021247767 * (testdf.iloc[i]['CycCompl'])
+    
+            if (estimated >= 0.5):
+                testdf.at[i,'Estim'] = 1
+            else:
+                testdf.at[i, 'Estim'] = 0
+    
+            #print(testdf.iloc[i])
+        return testdf
+    
+    def testCycComplog():
+        ComponentList = getComponentList()
+        testdf = pd.DataFrame(ComponentList)
+        testdf = testdf.drop(columns=['authors','path','timesChanged','numberOfAuthors','LOC'])
+        testdf['Estim'] = 0
+    
+        for i in range(len(testdf)):    
+    
+            estimated = (1)/(1+ math.exp(-(-2.4464+0.1556*testdf.iloc[i]['CycCompl'])))
+            
+            if (estimated >= 0.5):
+                testdf.at[i,'Estim'] = 1
+            else:
+                testdf.at[i, 'Estim'] = 0
+    
+            #print(testdf.iloc[i])
+        return testdf
+\end{lstlisting}
+\newpage
+\subsubsection{Python Skript zur Defect Prediction}
+\begin{lstlisting}[caption={Python Skript zur Defect Prediction},language=Python,style=Python]
+    import subprocess
+import re
+import os
+import math
+import pandas as pd
+import argparse as arg
+
+ComponentList =[]
+
+class Component:
+    def __init__(self, name):
+        self.name = name                    #str
+        self.NumberOfCommits = 0               #int
+        self.path = 0                       #str
+        self.LOC = 0                        #int
+        self.CycComplexity = 0.0                 #float
+        pass
+
+def addComponentToList(file, path):
+    newCommit = Component(file)
+    newCommit.NumberOfCommits = newCommit.NumberOfCommits + 1
+    newCommit.path = path
+    ComponentList.append(newCommit)
+    return newCommit
+
+def getCommandOutput(cmd, splitToken):
+    OutputLines = []
+
+    r = subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+    OutputLines = str(r.stdout).replace("\\r", "").split(splitToken)
+    OutputLines = list(filter(None,OutputLines))
+    return OutputLines
+
+def getMetricsList(fromrev,torev):
+    range = f"{fromrev}:{torev}"    
+    SvnLogLines = getCommandOutput('svn log -v -r {}'.format(range),"\\n")
+    SvnLogLines[0] = SvnLogLines[0].replace("b'",'')        # remove leading b' from byte conversion]
+
+    start = True
+    FilesChangedCurrentRevision = []
+    PathListCurrentRevision = []
+
+    for line in SvnLogLines:
+        if line.startswith("-------"):
+            if start:                                                               #skips first line
+                start = False
+                continue
+            for file in FilesChangedCurrentRevision:
+                entryfound = False
+                for component in ComponentList:                                     #check if file was found already
+                    if file == component.name:
+                        entryfound = True                               
+                        component.NumberOfCommits = component.NumberOfCommits + 1 
+                        break   
+                if not entryfound:
+                    addComponentToList(file, PathListCurrentRevision[FilesChangedCurrentRevision.index(file)])
+            FilesChangedCurrentRevision.clear()
+            PathListCurrentRevision.clear()
+        elif(re.search("\\s+([M|A|D])\\s[/\\w]+[/]+([\\w]+.c$)",line)):       
+            fileName = re.search("[\\w]+.c$", line).group()
+            path = re.search("(/.+)", line).group()                       # save names of changed files 
+            PathListCurrentRevision.append(path)
+            FilesChangedCurrentRevision.append(fileName)
+        else:
+            continue
+
+    FilesChangedCurrentRevision.clear()
+    counter = 0 
+    progress = 0
+    delimiter = round(len(ComponentList)/10)
+    #----extract codemetrics----
+    for component in ComponentList:
+        component.path = component.path.replace("/trunk",args.inspectDir)
+        cmdMet = ("lizard {}".format(component.path))
+        MetLines = getCommandOutput(cmdMet,"===========================") 
+        temp3 = MetLines[2].split("\\n")
+        counter += 1
+        if counter%delimiter == 1:
+            print(f'parsing ...{progress}%')
+            progress += 10
+        for metline in temp3:
+            if(re.search("\\s+[0-9]+\\s+[0-9]+.[0-9]+\\s+[0-9]+.[0-9]+\\s+[0-9]+.[0-9]+\\s+[0-9]+\\s+[^\\s]+",metline)):
+                temp2 = metline.split("   ")
+                temp2 = list(filter(None,temp2))
+                component.LOC = int(temp2[0].replace(" ",""))            #re.search("^\\s+([0-9]+)",metline).group()
+                component.CycComplexity = float(temp2[2].replace(" ",""))      #re.search("[0-9]*\.[0-9]+.",metline).group()
+                
+                break      
+        if(component.CycComplexity == 0.0):
+            component.CycComplexity = 1
+    return ComponentList
+#----main----
+
+
+parser = arg.ArgumentParser(prog='TOOL')
+
+parser.add_argument("startrev",type=str, help = "Enter the starting revision (the oldest) from which you want to start your inspection")
+parser.add_argument("endrev",type=str, help = "Enter the ending revision (the newest) to which you want to inspect")
+parser.add_argument("inspectDir",type=str, help = "Enter the directory you want to inspect")
+parser.add_argument("outputDir",type=str, help = "Enter the directory you want the Outputfile to be generated in")
+parser.parse_args()
+
+args = parser.parse_args()
+
+if not os.path.exists(args.inspectDir):
+        print("The specified input directory does not exist.")
+if not os.path.exists(args.outputDir):
+        print("The specified output directory does not exist.")
+
+#------
+
+
+os.chdir(os.path.abspath(args.inspectDir))
+list = getMetricsList(args.startrev,args.endrev)
+print('parsing done')
+
+df = pd.DataFrame(item.__dict__ for item in list)
+df['BugProbability']= 0.0
+df['Warning'] = ''
+
+NoCLinGradient = 0.007066778        # gradient of the linear Regressionline using Number of Commits
+NoCLinYAxis = 0.469817841           # Y-Axis intersection of above line
+
+adjLOCLinGradient = 0.105165217     # gradient of the linear Regressionline using an adjusted Lines of Code
+adjLOCLinYAxis = 0.250922826        # Y-Axis intersection of above line
+
+CompLogbeta1 = -2.4464              # first coefficient of the logistic Regressioncurve indicating position of the curve in 2d space 
+CompLogbeta2 = 0.1556               # second coefficient of the logistic Regressioncurve indicating steepness of the curve
+
+NoCWeight = 0.89                    #Weight of the Separate results
+adjLOCWeight = 0.1
+CompWeight = 0.01
+
+Delimiter = 50.0                    #delimiter between faulty and not faulty (in %) according to probability
+
+for i in range(len(df)):
+    NocLinProbability = NoCLinYAxis + NoCLinGradient * df.iloc[i]['NumberOfCommits']
+    adjLOCLinProbability = adjLOCLinYAxis + adjLOCLinGradient * (df.iloc[i]['LOC']/1000)
+    ComplexityLogProbability = (1)/(1+ math.exp(-(CompLogbeta1+CompLogbeta2*df.iloc[i]['CycComplexity'])))
+    totalProb = NoCWeight * NocLinProbability + adjLOCWeight * adjLOCLinProbability + CompWeight * ComplexityLogProbability
+    df.at[i,'BugProbability'] = round(float(totalProb) * 100,2) #conversion in % and round on to decimals
+    if df.at[i,'BugProbability'] >= Delimiter:
+        df.at[i,'Warning'] = '!'
+
+df = df.drop(columns=['NumberOfCommits','LOC','CycComplexity'])
+df = df.sort_values(by='BugProbability',ascending=False)
+df.reset_index(drop=True, inplace=True)
+file_object = open(f'{args.outputDir}\\Defectprediction.txt',mode='w')
+file_object.write(df.to_string())
+file_object.close()
+print(f'Output gernerated at {args.outputDir}\\Defectprediction.txt')
+\end{lstlisting}

@@ -1,0 +1,16 @@
+\chapter{Entwicklung eines Tools zur aktiven Prediction im Code}
+\section{Spezifikation}
+Bei dem Softwaretool zur Defect Prediction handelt es sich um ein Python Skript, welches unter Eingabe des Verzeichnisses der zu untersuchenden Codesys Codebase, des SVN-Revision-Deltas und des Outputverzeichnisses ein Textfile produziert. Das Textfile liegt nach Ausführung des Skriptes im Outputverzeichnis und beinhaltet eine sortierte Liste von Dateien, den zugehörigen Pfaden und den Wahrscheinlichkeiten, mit welchen die Dateien einen Software-Defekt beinhalten.\\ 
+Es dient dazu, dass Mitarbeiter der Firma die Codebase vor einem Release untersuchen und eventuelle Notwendigkeit von vertieften Softwaretests feststellen können.
+\section{Implementierung und Nutzung}
+\subsubsection{Vorbereitende Schritte}
+Für die Nutzung des Tools müssen im Vorfeld die Python-Pakete \texttt{lizard} und \texttt{pandas} installiert werden. Dies ist mithilfe des Python-Paketmanagers möglich. Dafür öffnet man an seinem Rechner eine Befehlszeile und gibt die Befehle \texttt{pip install lizard} und \texttt{pip install pandas} ein. Die Installation erfolgt daraufhin.
+\subsubsection{Nutzung des Tools}
+Um das Skript nutzen zu können, muss es lediglich mit den in 6.1 genannten Attributen ausgeführt werden.  
+\subsubsection{Implementierung} 
+Der Sourcecode des Prediction-Tools ist im Anhang zu finden und besteht aus einem Extraktionsteil und einem Verarbeitungsteil.\\
+Der erste Schritt dient zur Abfrage des User-Inputs und der Zuweisung zu den jeweiligen Variablen.\\
+Im zweiten Schritt, der zum Extrahieren der Daten dient, werden die relevanten Codemetriken analog zum in Abschnitt 3.4 beschriebenen Parser aus SVN und dem Sourcecode entnommen.\\
+Die erhaltenen Daten werden daraufhin in ein Pandas Dataframe konvertiert, um die weitere Verarbeitung zu vereinfachen.\\
+Der nächste Schritt umfasst die Verarbeitung der Daten mit dem in Kapitel 5 erarbeiteten Modell, für das teilweise die Regressionsfunktionen aus Kapitel 4 verwendet werden.\\
+Abschließend wird das Dataframe für die Visualisierung sortiert und für die Ergebnisdarstellung unwichtige Daten entfernt. Daraufhin wir das finale Dataframe in das .txt-Format an den eigens definierten Ort extrahiert.

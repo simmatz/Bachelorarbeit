@@ -1,0 +1,1548 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nty/global//global/global/global}
+    \entry{BlueStats}{misc}{}{}
+      \list{language}{1}{%
+        {en}%
+      }
+      \field{sortinit}{}
+      \field{sortinithash}{495dc9894017a8b12cafa9c619d10c0c}
+      \field{journaltitle}{Blue.Stats}
+      \field{note}{[Online; accessed 15-01-2025]}
+      \verb{urlraw}
+      \verb https://stats.blue/Stats_Suite/logistic_regression_calculator.html
+      \endverb
+      \verb{url}
+      \verb https://stats.blue/Stats_Suite/logistic_regression_calculator.html
+      \endverb
+    \endentry
+    \entry{Ahmad.2019}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=54fe44918dc53f95634a0c04e73e6104}{%
+           family={Ahmad},
+           familyi={A\bibinitperiod},
+           given={T.},
+           giveni={T\bibinitperiod}}}%
+        {{hash=49e2688c5a7ae6837c27a13367244630}{%
+           family={Aziz},
+           familyi={A\bibinitperiod},
+           given={Moh\bibnamedelima Nasrul},
+           giveni={M\bibinitperiod\bibinitdelim N\bibinitperiod}}}%
+      }
+      \strng{namehash}{67e3ca527900d270aac3f0a53d193ec6}
+      \strng{fullhash}{67e3ca527900d270aac3f0a53d193ec6}
+      \strng{fullhashraw}{67e3ca527900d270aac3f0a53d193ec6}
+      \strng{bibnamehash}{67e3ca527900d270aac3f0a53d193ec6}
+      \strng{authorbibnamehash}{67e3ca527900d270aac3f0a53d193ec6}
+      \strng{authornamehash}{67e3ca527900d270aac3f0a53d193ec6}
+      \strng{authorfullhash}{67e3ca527900d270aac3f0a53d193ec6}
+      \strng{authorfullhashraw}{67e3ca527900d270aac3f0a53d193ec6}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{ICIC Express Letters}
+      \field{month}{01}
+      \field{title}{Data preprocessing and feature selection for machine learning intrusion detection systems}
+      \field{volume}{13}
+      \field{year}{2019}
+      \field{pages}{93\bibrangedash 101}
+      \range{pages}{9}
+      \verb{doi}
+      \verb 10.24507/icicel.13.02.93
+      \endverb
+    \endentry
+    \entry{Akiyama.1971}{inproceedings}{}{}
+      \name{author}{1}{}{%
+        {{hash=af4d868ff0fa5be74d12bd3bed37b8a4}{%
+           family={Akiyama},
+           familyi={A\bibinitperiod},
+           given={Fumio},
+           giveni={F\bibinitperiod}}}%
+      }
+      \strng{namehash}{af4d868ff0fa5be74d12bd3bed37b8a4}
+      \strng{fullhash}{af4d868ff0fa5be74d12bd3bed37b8a4}
+      \strng{fullhashraw}{af4d868ff0fa5be74d12bd3bed37b8a4}
+      \strng{bibnamehash}{af4d868ff0fa5be74d12bd3bed37b8a4}
+      \strng{authorbibnamehash}{af4d868ff0fa5be74d12bd3bed37b8a4}
+      \strng{authornamehash}{af4d868ff0fa5be74d12bd3bed37b8a4}
+      \strng{authorfullhash}{af4d868ff0fa5be74d12bd3bed37b8a4}
+      \strng{authorfullhashraw}{af4d868ff0fa5be74d12bd3bed37b8a4}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{IFIP Congress}
+      \field{title}{An Example of Software System Debugging}
+      \field{year}{1971}
+    \endentry
+    \entry{Arisholm.2010}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=00e0e7987833e329aa65c0c363399f0a}{%
+           family={Arisholm},
+           familyi={A\bibinitperiod},
+           given={Erik},
+           giveni={E\bibinitperiod}}}%
+        {{hash=c44b165fe1fe29877e377751b8d1e1a1}{%
+           family={Briand},
+           familyi={B\bibinitperiod},
+           given={Lionel\bibnamedelima C.},
+           giveni={L\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+        {{hash=eb3eaae13ade0aa4a03259033af1ff0a}{%
+           family={Johannessen},
+           familyi={J\bibinitperiod},
+           given={Eivind\bibnamedelima B.},
+           giveni={E\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+      }
+      \strng{namehash}{dfe7534f202eacb3385954a42d1dd7af}
+      \strng{fullhash}{dfe7534f202eacb3385954a42d1dd7af}
+      \strng{fullhashraw}{dfe7534f202eacb3385954a42d1dd7af}
+      \strng{bibnamehash}{dfe7534f202eacb3385954a42d1dd7af}
+      \strng{authorbibnamehash}{dfe7534f202eacb3385954a42d1dd7af}
+      \strng{authornamehash}{dfe7534f202eacb3385954a42d1dd7af}
+      \strng{authorfullhash}{dfe7534f202eacb3385954a42d1dd7af}
+      \strng{authorfullhashraw}{dfe7534f202eacb3385954a42d1dd7af}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{0164-1212}
+      \field{journaltitle}{Journal of Systems and Software}
+      \field{note}{SI: Top Scholars}
+      \field{number}{1}
+      \field{title}{A systematic and comprehensive investigation of methods to build and evaluate fault prediction models}
+      \field{volume}{83}
+      \field{year}{2010}
+      \field{pages}{2\bibrangedash 17}
+      \range{pages}{16}
+      \verb{doi}
+      \verb https://doi.org/10.1016/j.jss.2009.06.055
+      \endverb
+      \verb{urlraw}
+      \verb https://www.sciencedirect.com/science/article/pii/S0164121209001605
+      \endverb
+      \verb{url}
+      \verb https://www.sciencedirect.com/science/article/pii/S0164121209001605
+      \endverb
+    \endentry
+    \entry{BackhausErichson.2000}{book}{}{}
+      \name{author}{4}{}{%
+        {{hash=885b13d2686b9864c7698b025ad3ac3c}{%
+           family={Backhaus},
+           familyi={B\bibinitperiod},
+           given={Klaus},
+           giveni={K\bibinitperiod}}}%
+        {{hash=a0de55d1726a00ddeae9fce9dcec1505}{%
+           family={Erichson},
+           familyi={E\bibinitperiod},
+           given={Bernd},
+           giveni={B\bibinitperiod}}}%
+        {{hash=686661a7d5c844b87171d9056b21624a}{%
+           family={Plinke},
+           familyi={P\bibinitperiod},
+           given={Wulff},
+           giveni={W\bibinitperiod}}}%
+        {{hash=017e32c55d89f84eae96771c78a6c7a3}{%
+           family={Weiber},
+           familyi={W\bibinitperiod},
+           given={Rolf},
+           giveni={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{faa8b09837cd61eed5301dbe0ba6bfb8}
+      \strng{fullhash}{a17ec1e77f5ff09d3187b68e36a1c6fc}
+      \strng{fullhashraw}{a17ec1e77f5ff09d3187b68e36a1c6fc}
+      \strng{bibnamehash}{faa8b09837cd61eed5301dbe0ba6bfb8}
+      \strng{authorbibnamehash}{faa8b09837cd61eed5301dbe0ba6bfb8}
+      \strng{authornamehash}{faa8b09837cd61eed5301dbe0ba6bfb8}
+      \strng{authorfullhash}{a17ec1e77f5ff09d3187b68e36a1c6fc}
+      \strng{authorfullhashraw}{a17ec1e77f5ff09d3187b68e36a1c6fc}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Springer-Lehrbuch}
+      \field{month}{1}
+      \field{title}{Multivariate Analysemethoden}
+      \field{year}{2000}
+      \verb{doi}
+      \verb 10.1007/978-3-662-08893-7
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1007/978-3-662-08893-7
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1007/978-3-662-08893-7
+      \endverb
+    \endentry
+    \entry{Beierle.2019}{inbook}{}{}
+      \name{author}{2}{}{%
+        {{hash=6062fa3fdb18fa90a00e6f227a294d28}{%
+           family={Beierle},
+           familyi={B\bibinitperiod},
+           given={Christoph},
+           giveni={C\bibinitperiod}}}%
+        {{hash=b5f0dce410b6e04b9df5880cf0643c20}{%
+           family={Kern-Isberner},
+           familyi={K\bibinithyphendelim I\bibinitperiod},
+           given={Gabriele},
+           giveni={G\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Wiesbaden}%
+      }
+      \list{publisher}{1}{%
+        {Springer Fachmedien Wiesbaden}%
+      }
+      \strng{namehash}{b3b17954aba7542c125294c42f3021b4}
+      \strng{fullhash}{b3b17954aba7542c125294c42f3021b4}
+      \strng{fullhashraw}{b3b17954aba7542c125294c42f3021b4}
+      \strng{bibnamehash}{b3b17954aba7542c125294c42f3021b4}
+      \strng{authorbibnamehash}{b3b17954aba7542c125294c42f3021b4}
+      \strng{authornamehash}{b3b17954aba7542c125294c42f3021b4}
+      \strng{authorfullhash}{b3b17954aba7542c125294c42f3021b4}
+      \strng{authorfullhashraw}{b3b17954aba7542c125294c42f3021b4}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Methoden wissensbasierter Systeme: Grundlagen, Algorithmen, Anwendungen}
+      \field{isbn}{978-3-658-27084-1}
+      \field{title}{Maschinelles Lernen}
+      \field{year}{2019}
+      \field{pages}{99\bibrangedash 160}
+      \range{pages}{62}
+      \verb{doi}
+      \verb 10.1007/978-3-658-27084-1_5
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1007/978-3-658-27084-1_5
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1007/978-3-658-27084-1_5
+      \endverb
+    \endentry
+    \entry{Bender.2007}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=1affc19aba8e1c804a0a0f35b6e7d005}{%
+           family={Bender},
+           familyi={B\bibinitperiod},
+           given={R},
+           giveni={R\bibinitperiod}}}%
+        {{hash=cf4a0e3591720cbdb85b58fbdf12e3af}{%
+           family={Ziegler},
+           familyi={Z\bibinitperiod},
+           given={A},
+           giveni={A\bibinitperiod}}}%
+        {{hash=00e3dc6ab5c15a29a935423f43e8e957}{%
+           family={Lange},
+           familyi={L\bibinitperiod},
+           given={S},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{02882f9bacf5bc74bfc68f6c801c43c2}
+      \strng{fullhash}{02882f9bacf5bc74bfc68f6c801c43c2}
+      \strng{fullhashraw}{02882f9bacf5bc74bfc68f6c801c43c2}
+      \strng{bibnamehash}{02882f9bacf5bc74bfc68f6c801c43c2}
+      \strng{authorbibnamehash}{02882f9bacf5bc74bfc68f6c801c43c2}
+      \strng{authornamehash}{02882f9bacf5bc74bfc68f6c801c43c2}
+      \strng{authorfullhash}{02882f9bacf5bc74bfc68f6c801c43c2}
+      \strng{authorfullhashraw}{02882f9bacf5bc74bfc68f6c801c43c2}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{DMW - Deutsche Medizinische Wochenschrift}
+      \field{month}{1}
+      \field{number}{S 01}
+      \field{title}{Logistische regression}
+      \field{volume}{132}
+      \field{year}{2007}
+      \field{pages}{e33\bibrangedash e35}
+      \range{pages}{-1}
+      \verb{doi}
+      \verb 10.1055/s-2007-959037
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1055/s-2007-959037
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1055/s-2007-959037
+      \endverb
+    \endentry
+    \entry{Broy.2013}{book}{}{}
+      \name{author}{2}{}{%
+        {{hash=74476573aa159749eafc4a3c16c957b4}{%
+           family={Broy},
+           familyi={B\bibinitperiod},
+           given={Manfred},
+           giveni={M\bibinitperiod}}}%
+        {{hash=f1d535bdce9695fae0f57a0539f18002}{%
+           family={Kuhrmann},
+           familyi={K\bibinitperiod},
+           given={Marco},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{50b62648e8d59e4dbc64683b4071b591}
+      \strng{fullhash}{50b62648e8d59e4dbc64683b4071b591}
+      \strng{fullhashraw}{50b62648e8d59e4dbc64683b4071b591}
+      \strng{bibnamehash}{50b62648e8d59e4dbc64683b4071b591}
+      \strng{authorbibnamehash}{50b62648e8d59e4dbc64683b4071b591}
+      \strng{authornamehash}{50b62648e8d59e4dbc64683b4071b591}
+      \strng{authorfullhash}{50b62648e8d59e4dbc64683b4071b591}
+      \strng{authorfullhashraw}{50b62648e8d59e4dbc64683b4071b591}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{978-3-642-29290-3}
+      \field{month}{10}
+      \field{title}{Projektorganisation und Management im Software Engineering}
+      \field{year}{2013}
+      \verb{doi}
+      \verb 10.1007/978-3-642-29290-3
+      \endverb
+    \endentry
+    \entry{Catal.2009}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=7f6d1e7c6ce46531a6ad470b3485bb48}{%
+           family={Catal},
+           familyi={C\bibinitperiod},
+           given={Cagatay},
+           giveni={C\bibinitperiod}}}%
+        {{hash=f80b2c04025418a0645ce7a6468a0e55}{%
+           family={Diri},
+           familyi={D\bibinitperiod},
+           given={Banu},
+           giveni={B\bibinitperiod}}}%
+      }
+      \strng{namehash}{6ea93968e1849d2c59c7c507150f91ae}
+      \strng{fullhash}{6ea93968e1849d2c59c7c507150f91ae}
+      \strng{fullhashraw}{6ea93968e1849d2c59c7c507150f91ae}
+      \strng{bibnamehash}{6ea93968e1849d2c59c7c507150f91ae}
+      \strng{authorbibnamehash}{6ea93968e1849d2c59c7c507150f91ae}
+      \strng{authornamehash}{6ea93968e1849d2c59c7c507150f91ae}
+      \strng{authorfullhash}{6ea93968e1849d2c59c7c507150f91ae}
+      \strng{authorfullhashraw}{6ea93968e1849d2c59c7c507150f91ae}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{0957-4174}
+      \field{journaltitle}{Expert Systems with Applications}
+      \field{number}{4}
+      \field{title}{A systematic review of software fault prediction studies}
+      \field{volume}{36}
+      \field{year}{2009}
+      \field{pages}{7346\bibrangedash 7354}
+      \range{pages}{9}
+      \verb{doi}
+      \verb https://doi.org/10.1016/j.eswa.2008.10.027
+      \endverb
+      \verb{urlraw}
+      \verb https://www.sciencedirect.com/science/article/pii/S0957417408007215
+      \endverb
+      \verb{url}
+      \verb https://www.sciencedirect.com/science/article/pii/S0957417408007215
+      \endverb
+    \endentry
+    \entry{Charbuty.2021}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=a9bae3c118bfba3ce0785aa42dd54a57}{%
+           family={Charbuty},
+           familyi={C\bibinitperiod},
+           given={Bahzad},
+           giveni={B\bibinitperiod}}}%
+        {{hash=ee008ee5844d346042e2a5ad82fba726}{%
+           family={Abdulazeez},
+           familyi={A\bibinitperiod},
+           given={Adnan\bibnamedelima Mohsin},
+           giveni={A\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+      }
+      \strng{namehash}{a02f1a115714067dc0349b0c49d5b8f7}
+      \strng{fullhash}{a02f1a115714067dc0349b0c49d5b8f7}
+      \strng{fullhashraw}{a02f1a115714067dc0349b0c49d5b8f7}
+      \strng{bibnamehash}{a02f1a115714067dc0349b0c49d5b8f7}
+      \strng{authorbibnamehash}{a02f1a115714067dc0349b0c49d5b8f7}
+      \strng{authornamehash}{a02f1a115714067dc0349b0c49d5b8f7}
+      \strng{authorfullhash}{a02f1a115714067dc0349b0c49d5b8f7}
+      \strng{authorfullhashraw}{a02f1a115714067dc0349b0c49d5b8f7}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Applied Science and Technology Trends}
+      \field{title}{Classification Based on Decision Tree Algorithm for Machine Learning}
+      \field{year}{2021}
+      \verb{urlraw}
+      \verb https://api.semanticscholar.org/CorpusID:233421415
+      \endverb
+      \verb{url}
+      \verb https://api.semanticscholar.org/CorpusID:233421415
+      \endverb
+    \endentry
+    \entry{DiazBone_2003}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=279c12f474930afd9c53ce3d9319294a}{%
+           family={Diaz-Bone},
+           familyi={D\bibinithyphendelim B\bibinitperiod},
+           given={Rainer},
+           giveni={R\bibinitperiod}}}%
+        {{hash=e5372095ad426099d99c9f96c90c0806}{%
+           family={Kuenemunf},
+           familyi={K\bibinitperiod},
+           given={Harald},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{19befbdd22456bad51bef45b9e20e354}
+      \strng{fullhash}{19befbdd22456bad51bef45b9e20e354}
+      \strng{fullhashraw}{19befbdd22456bad51bef45b9e20e354}
+      \strng{bibnamehash}{19befbdd22456bad51bef45b9e20e354}
+      \strng{authorbibnamehash}{19befbdd22456bad51bef45b9e20e354}
+      \strng{authornamehash}{19befbdd22456bad51bef45b9e20e354}
+      \strng{authorfullhash}{19befbdd22456bad51bef45b9e20e354}
+      \strng{authorfullhashraw}{19befbdd22456bad51bef45b9e20e354}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{01}
+      \field{title}{Eine kurze Einführung in die Logistische Regression und binäre Logit-Analyse}
+      \field{year}{2003}
+    \endentry
+    \entry{Merriam-Webster.2024}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=6dc5edc0252c17478cfa9022b83a2c42}{%
+           family={Dictionary},
+           familyi={D\bibinitperiod},
+           given={Merriam-Webster},
+           giveni={M\bibinithyphendelim W\bibinitperiod}}}%
+      }
+      \strng{namehash}{6dc5edc0252c17478cfa9022b83a2c42}
+      \strng{fullhash}{6dc5edc0252c17478cfa9022b83a2c42}
+      \strng{fullhashraw}{6dc5edc0252c17478cfa9022b83a2c42}
+      \strng{bibnamehash}{6dc5edc0252c17478cfa9022b83a2c42}
+      \strng{authorbibnamehash}{6dc5edc0252c17478cfa9022b83a2c42}
+      \strng{authornamehash}{6dc5edc0252c17478cfa9022b83a2c42}
+      \strng{authorfullhash}{6dc5edc0252c17478cfa9022b83a2c42}
+      \strng{authorfullhashraw}{6dc5edc0252c17478cfa9022b83a2c42}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{defect}
+      \field{urlday}{3}
+      \field{urlmonth}{12}
+      \field{urlyear}{2024}
+      \field{year}{2024}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.merriam-webster.com/dictionary/defect
+      \endverb
+      \verb{url}
+      \verb https://www.merriam-webster.com/dictionary/defect
+      \endverb
+    \endentry
+    \entry{Famili.1997}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=ce58c1ec8acad0dfc52d1f11ab0cb148}{%
+           family={Famili},
+           familyi={F\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=792835d5674032bf8523050f5c113bea}{%
+           family={Shen},
+           familyi={S\bibinitperiod},
+           given={Wei-Min},
+           giveni={W\bibinithyphendelim M\bibinitperiod}}}%
+        {{hash=1b607558d250b5083f6ca66602955edf}{%
+           family={Weber},
+           familyi={W\bibinitperiod},
+           given={Richard},
+           giveni={R\bibinitperiod}}}%
+        {{hash=ebe3c105175ad500b489b3be8fab0279}{%
+           family={Simoudis},
+           familyi={S\bibinitperiod},
+           given={Evangelos},
+           giveni={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{2a05241e4e70dbd89e8e05a7b1326c24}
+      \strng{fullhash}{31d45f80a91e31ccdcc8e560435ece62}
+      \strng{fullhashraw}{31d45f80a91e31ccdcc8e560435ece62}
+      \strng{bibnamehash}{2a05241e4e70dbd89e8e05a7b1326c24}
+      \strng{authorbibnamehash}{2a05241e4e70dbd89e8e05a7b1326c24}
+      \strng{authornamehash}{2a05241e4e70dbd89e8e05a7b1326c24}
+      \strng{authorfullhash}{31d45f80a91e31ccdcc8e560435ece62}
+      \strng{authorfullhashraw}{31d45f80a91e31ccdcc8e560435ece62}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{1088-467X}
+      \field{journaltitle}{Intelligent Data Analysis}
+      \field{number}{1}
+      \field{title}{Data preprocessing and intelligent data analysis}
+      \field{volume}{1}
+      \field{year}{1997}
+      \field{pages}{3\bibrangedash 23}
+      \range{pages}{21}
+      \verb{doi}
+      \verb https://doi.org/10.1016/S1088-467X(98)00007-9
+      \endverb
+      \verb{urlraw}
+      \verb https://www.sciencedirect.com/science/article/pii/S1088467X98000079
+      \endverb
+      \verb{url}
+      \verb https://www.sciencedirect.com/science/article/pii/S1088467X98000079
+      \endverb
+    \endentry
+    \entry{Frost.2017}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=9640a0ab696b8ee35e780b5b117a6df5}{%
+           family={Frost},
+           familyi={F\bibinitperiod},
+           given={Irasianty},
+           giveni={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{9640a0ab696b8ee35e780b5b117a6df5}
+      \strng{fullhash}{9640a0ab696b8ee35e780b5b117a6df5}
+      \strng{fullhashraw}{9640a0ab696b8ee35e780b5b117a6df5}
+      \strng{bibnamehash}{9640a0ab696b8ee35e780b5b117a6df5}
+      \strng{authorbibnamehash}{9640a0ab696b8ee35e780b5b117a6df5}
+      \strng{authornamehash}{9640a0ab696b8ee35e780b5b117a6df5}
+      \strng{authorfullhash}{9640a0ab696b8ee35e780b5b117a6df5}
+      \strng{authorfullhashraw}{9640a0ab696b8ee35e780b5b117a6df5}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Essentials}
+      \field{title}{Einfache lineare Regression}
+      \field{year}{2017}
+      \verb{doi}
+      \verb 10.1007/978-3-658-19732-2
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1007/978-3-658-19732-2
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1007/978-3-658-19732-2
+      \endverb
+    \endentry
+    \entry{Ghotra.2015}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{hash=226450df1173f3b4f4a2cf6be4e7da8f}{%
+           family={Ghotra},
+           familyi={G\bibinitperiod},
+           given={Baljinder},
+           giveni={B\bibinitperiod}}}%
+        {{hash=5f6fa5ce8a5b69b11af00a71f80273c5}{%
+           family={McIntosh},
+           familyi={M\bibinitperiod},
+           given={Shane},
+           giveni={S\bibinitperiod}}}%
+        {{hash=37a79f9b3d67c262a89ed8c5521d654f}{%
+           family={Hassan},
+           familyi={H\bibinitperiod},
+           given={Ahmed\bibnamedelima E.},
+           giveni={A\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+      }
+      \strng{namehash}{d541ea6cb5a0726790ca14b20983d7a9}
+      \strng{fullhash}{d541ea6cb5a0726790ca14b20983d7a9}
+      \strng{fullhashraw}{d541ea6cb5a0726790ca14b20983d7a9}
+      \strng{bibnamehash}{d541ea6cb5a0726790ca14b20983d7a9}
+      \strng{authorbibnamehash}{d541ea6cb5a0726790ca14b20983d7a9}
+      \strng{authornamehash}{d541ea6cb5a0726790ca14b20983d7a9}
+      \strng{authorfullhash}{d541ea6cb5a0726790ca14b20983d7a9}
+      \strng{authorfullhashraw}{d541ea6cb5a0726790ca14b20983d7a9}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{2015 IEEE/ACM 37th IEEE International Conference on Software Engineering}
+      \field{title}{Revisiting the Impact of Classification Techniques on the Performance of Defect Prediction Models}
+      \field{volume}{1}
+      \field{year}{2015}
+      \field{pages}{789\bibrangedash 800}
+      \range{pages}{12}
+      \verb{doi}
+      \verb 10.1109/ICSE.2015.91
+      \endverb
+      \keyw{Predictive models;NASA;Software;Decision trees;Training;Logistics;Complexity theory;Defect Prediction;Classification Techniques}
+    \endentry
+    \entry{Graves.2000}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=ea2e874d3de72b6e1a41d66692058fc4}{%
+           family={Graves},
+           familyi={G\bibinitperiod},
+           given={T.L.},
+           giveni={T\bibinitperiod}}}%
+        {{hash=a3a1a3f8682667f4a29e1d4c88a99383}{%
+           family={Karr},
+           familyi={K\bibinitperiod},
+           given={A.F.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=6bc2e559ef5fa1a43426505b0e8b4bd4}{%
+           family={Marron},
+           familyi={M\bibinitperiod},
+           given={J.S.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=f17bbeaeb5eb94688ffeca82982170dd}{%
+           family={Siy},
+           familyi={S\bibinitperiod},
+           given={H.},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{d8c5979e99d3bb1554cb50a90462f9f1}
+      \strng{fullhash}{e77ff7bbda8e6fc75d3264decc373872}
+      \strng{fullhashraw}{e77ff7bbda8e6fc75d3264decc373872}
+      \strng{bibnamehash}{d8c5979e99d3bb1554cb50a90462f9f1}
+      \strng{authorbibnamehash}{d8c5979e99d3bb1554cb50a90462f9f1}
+      \strng{authornamehash}{d8c5979e99d3bb1554cb50a90462f9f1}
+      \strng{authorfullhash}{e77ff7bbda8e6fc75d3264decc373872}
+      \strng{authorfullhashraw}{e77ff7bbda8e6fc75d3264decc373872}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Software Engineering}
+      \field{number}{7}
+      \field{title}{Predicting fault incidence using software change history}
+      \field{volume}{26}
+      \field{year}{2000}
+      \field{pages}{653\bibrangedash 661}
+      \range{pages}{9}
+      \verb{doi}
+      \verb 10.1109/32.859533
+      \endverb
+      \keyw{History;Predictive models;Software systems;Aging;Time measurement;Software measurement;Length measurement;Software development management;Statistical analysis;Degradation}
+    \endentry
+    \entry{Halstead.1977}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=8bb2f3ec43083439ebdce534f1a37c38}{%
+           family={Halstead},
+           familyi={H\bibinitperiod},
+           given={Maurice\bibnamedelima H.},
+           giveni={M\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {USA}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier Science Inc.}%
+      }
+      \strng{namehash}{8bb2f3ec43083439ebdce534f1a37c38}
+      \strng{fullhash}{8bb2f3ec43083439ebdce534f1a37c38}
+      \strng{fullhashraw}{8bb2f3ec43083439ebdce534f1a37c38}
+      \strng{bibnamehash}{8bb2f3ec43083439ebdce534f1a37c38}
+      \strng{authorbibnamehash}{8bb2f3ec43083439ebdce534f1a37c38}
+      \strng{authornamehash}{8bb2f3ec43083439ebdce534f1a37c38}
+      \strng{authorfullhash}{8bb2f3ec43083439ebdce534f1a37c38}
+      \strng{authorfullhashraw}{8bb2f3ec43083439ebdce534f1a37c38}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{0444002057}
+      \field{title}{Elements of Software Science (Operating and programming systems series)}
+      \field{year}{1977}
+    \endentry
+    \entry{Hammouri.2018}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=a0237671138596762e5f84669891aa48}{%
+           family={Hammouri},
+           familyi={H\bibinitperiod},
+           given={Awni},
+           giveni={A\bibinitperiod}}}%
+        {{hash=d0d8f555af917b2e24f5e022cb72ee28}{%
+           family={Hammad},
+           familyi={H\bibinitperiod},
+           given={Mustafa},
+           giveni={M\bibinitperiod}}}%
+        {{hash=b0294d011cc6afaaa49bd5d18dbcdd71}{%
+           family={Alnabhan},
+           familyi={A\bibinitperiod},
+           given={Mohammad},
+           giveni={M\bibinitperiod}}}%
+        {{hash=f65bf731c2e7a3d1313f0a1b2eaaed37}{%
+           family={Alsarayrah},
+           familyi={A\bibinitperiod},
+           given={Fatima},
+           giveni={F\bibinitperiod}}}%
+      }
+      \strng{namehash}{4752441a5d0c9b48660538d8eb2149a2}
+      \strng{fullhash}{01b9df65cb89f03ae04bcf716034c677}
+      \strng{fullhashraw}{01b9df65cb89f03ae04bcf716034c677}
+      \strng{bibnamehash}{4752441a5d0c9b48660538d8eb2149a2}
+      \strng{authorbibnamehash}{4752441a5d0c9b48660538d8eb2149a2}
+      \strng{authornamehash}{4752441a5d0c9b48660538d8eb2149a2}
+      \strng{authorfullhash}{01b9df65cb89f03ae04bcf716034c677}
+      \strng{authorfullhashraw}{01b9df65cb89f03ae04bcf716034c677}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{International Journal of Advanced Computer Science and Applications}
+      \field{month}{01}
+      \field{title}{Software Bug Prediction using Machine Learning Approach}
+      \field{volume}{9}
+      \field{year}{2018}
+      \verb{doi}
+      \verb 10.14569/IJACSA.2018.090212
+      \endverb
+    \endentry
+    \entry{Harvard.1947}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=1fa7f29bbe446f462f2b28d960a08cc5}{%
+           family={Hopper},
+           familyi={H\bibinitperiod},
+           given={Grace},
+           giveni={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{1fa7f29bbe446f462f2b28d960a08cc5}
+      \strng{fullhash}{1fa7f29bbe446f462f2b28d960a08cc5}
+      \strng{fullhashraw}{1fa7f29bbe446f462f2b28d960a08cc5}
+      \strng{bibnamehash}{1fa7f29bbe446f462f2b28d960a08cc5}
+      \strng{authorbibnamehash}{1fa7f29bbe446f462f2b28d960a08cc5}
+      \strng{authornamehash}{1fa7f29bbe446f462f2b28d960a08cc5}
+      \strng{authorfullhash}{1fa7f29bbe446f462f2b28d960a08cc5}
+      \strng{authorfullhashraw}{1fa7f29bbe446f462f2b28d960a08cc5}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Mark II log book}
+      \field{year}{1947}
+    \endentry
+    \entry{Huang.2011}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{hash=0b10ba93a10465437fb860712fd77e00}{%
+           family={Huang},
+           familyi={H\bibinitperiod},
+           given={Yuguang},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=ad7517ebe80619f75e6261e4aae4f0e1}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Lei},
+           giveni={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{bd281e41b4ecc193b08bb9f6b142bcb6}
+      \strng{fullhash}{bd281e41b4ecc193b08bb9f6b142bcb6}
+      \strng{fullhashraw}{bd281e41b4ecc193b08bb9f6b142bcb6}
+      \strng{bibnamehash}{bd281e41b4ecc193b08bb9f6b142bcb6}
+      \strng{authorbibnamehash}{bd281e41b4ecc193b08bb9f6b142bcb6}
+      \strng{authornamehash}{bd281e41b4ecc193b08bb9f6b142bcb6}
+      \strng{authorfullhash}{bd281e41b4ecc193b08bb9f6b142bcb6}
+      \strng{authorfullhashraw}{bd281e41b4ecc193b08bb9f6b142bcb6}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{2011 IEEE International Conference on Cloud Computing and Intelligence Systems}
+      \field{title}{Naive Bayes classification algorithm based on small sample set}
+      \field{year}{2011}
+      \field{pages}{34\bibrangedash 39}
+      \range{pages}{6}
+      \verb{doi}
+      \verb 10.1109/CCIS.2011.6045027
+      \endverb
+      \keyw{Text categorization;Classification algorithms;Bayesian methods;Training;Accuracy;Time frequency analysis;Naïve Bayes;Text classification;Poisson distribution;Classification accuracy;small sample set}
+    \endentry
+    \entry{Johannessen.2008}{thesis}{}{}
+      \name{author}{1}{}{%
+        {{hash=caeda420778976cafddef300af4b6d54}{%
+           family={Johannessen},
+           familyi={J\bibinitperiod},
+           given={Eivind\bibnamedelima Berg},
+           giveni={E\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {University of Oslo}%
+      }
+      \list{language}{1}{%
+        {en}%
+      }
+      \strng{namehash}{caeda420778976cafddef300af4b6d54}
+      \strng{fullhash}{caeda420778976cafddef300af4b6d54}
+      \strng{fullhashraw}{caeda420778976cafddef300af4b6d54}
+      \strng{bibnamehash}{caeda420778976cafddef300af4b6d54}
+      \strng{authorbibnamehash}{caeda420778976cafddef300af4b6d54}
+      \strng{authornamehash}{caeda420778976cafddef300af4b6d54}
+      \strng{authorfullhash}{caeda420778976cafddef300af4b6d54}
+      \strng{authorfullhashraw}{caeda420778976cafddef300af4b6d54}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Data mining techniques, candidate measures and evaluation methods for building practically useful fault-proneness prediction models}
+      \field{type}{Masterarbeit}
+      \field{year}{2008}
+      \verb{urlraw}
+      \verb https://www.duo.uio.no/bitstream/handle/10852/9958/johannessen.pdf?sequence=1
+      \endverb
+      \verb{url}
+      \verb https://www.duo.uio.no/bitstream/handle/10852/9958/johannessen.pdf?sequence=1
+      \endverb
+    \endentry
+    \entry{Kahl.2023}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=0e5d07aed5d20e12b3f9acfc31984b7a}{%
+           family={Kahl},
+           familyi={K\bibinitperiod},
+           given={Alandra},
+           giveni={A\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Bentham Science Publishers}%
+      }
+      \strng{namehash}{0e5d07aed5d20e12b3f9acfc31984b7a}
+      \strng{fullhash}{0e5d07aed5d20e12b3f9acfc31984b7a}
+      \strng{fullhashraw}{0e5d07aed5d20e12b3f9acfc31984b7a}
+      \strng{bibnamehash}{0e5d07aed5d20e12b3f9acfc31984b7a}
+      \strng{authorbibnamehash}{0e5d07aed5d20e12b3f9acfc31984b7a}
+      \strng{authornamehash}{0e5d07aed5d20e12b3f9acfc31984b7a}
+      \strng{authorfullhash}{0e5d07aed5d20e12b3f9acfc31984b7a}
+      \strng{authorfullhashraw}{0e5d07aed5d20e12b3f9acfc31984b7a}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{4}
+      \field{title}{Introductory statistics}
+      \field{year}{2023}
+    \endentry
+    \entry{KameiShihab.2016}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{hash=c4d439d8acf12619c98a818c7ef39687}{%
+           family={Kamei},
+           familyi={K\bibinitperiod},
+           given={Yasutaka},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=89074377aef0c2c31a739a97d6b83b22}{%
+           family={Shihab},
+           familyi={S\bibinitperiod},
+           given={Emad},
+           giveni={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{ae87b75efcd7fc0f04f3f5b1f303b68f}
+      \strng{fullhash}{ae87b75efcd7fc0f04f3f5b1f303b68f}
+      \strng{fullhashraw}{ae87b75efcd7fc0f04f3f5b1f303b68f}
+      \strng{bibnamehash}{ae87b75efcd7fc0f04f3f5b1f303b68f}
+      \strng{authorbibnamehash}{ae87b75efcd7fc0f04f3f5b1f303b68f}
+      \strng{authornamehash}{ae87b75efcd7fc0f04f3f5b1f303b68f}
+      \strng{authorfullhash}{ae87b75efcd7fc0f04f3f5b1f303b68f}
+      \strng{authorfullhashraw}{ae87b75efcd7fc0f04f3f5b1f303b68f}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{2016 IEEE 23rd International Conference on Software Analysis, Evolution, and Reengineering (SANER)}
+      \field{title}{Defect Prediction: Accomplishments and Future Challenges}
+      \field{volume}{5}
+      \field{year}{2016}
+      \field{pages}{33\bibrangedash 45}
+      \range{pages}{13}
+      \verb{doi}
+      \verb 10.1109/SANER.2016.56
+      \endverb
+      \keyw{Software;Predictive models;Data models;Complexity theory;Market research;Power measurement;Software quality assurance;defect prediction;trends and future directions}
+    \endentry
+    \entry{Koru.2005}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=9a202e67d3921babbcecc10eba6686c2}{%
+           family={Koru},
+           familyi={K\bibinitperiod},
+           given={A.G.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=240f15f7d0b589c89d5552453f46785d}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={H.},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{18b008e4ff2d3cde2b02db7252136342}
+      \strng{fullhash}{18b008e4ff2d3cde2b02db7252136342}
+      \strng{fullhashraw}{18b008e4ff2d3cde2b02db7252136342}
+      \strng{bibnamehash}{18b008e4ff2d3cde2b02db7252136342}
+      \strng{authorbibnamehash}{18b008e4ff2d3cde2b02db7252136342}
+      \strng{authornamehash}{18b008e4ff2d3cde2b02db7252136342}
+      \strng{authorfullhash}{18b008e4ff2d3cde2b02db7252136342}
+      \strng{authorfullhashraw}{18b008e4ff2d3cde2b02db7252136342}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Software}
+      \field{number}{6}
+      \field{title}{Building effective defect-prediction models in practice}
+      \field{volume}{22}
+      \field{year}{2005}
+      \field{pages}{23\bibrangedash 29}
+      \range{pages}{7}
+      \verb{doi}
+      \verb 10.1109/MS.2005.149
+      \endverb
+    \endentry
+    \entry{LaValley.2008}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=a6f1c6112295cf25753e353fbd801e47}{%
+           family={LaValley},
+           familyi={L\bibinitperiod},
+           given={Michael\bibnamedelima P.},
+           giveni={M\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+      }
+      \strng{namehash}{a6f1c6112295cf25753e353fbd801e47}
+      \strng{fullhash}{a6f1c6112295cf25753e353fbd801e47}
+      \strng{fullhashraw}{a6f1c6112295cf25753e353fbd801e47}
+      \strng{bibnamehash}{a6f1c6112295cf25753e353fbd801e47}
+      \strng{authorbibnamehash}{a6f1c6112295cf25753e353fbd801e47}
+      \strng{authornamehash}{a6f1c6112295cf25753e353fbd801e47}
+      \strng{authorfullhash}{a6f1c6112295cf25753e353fbd801e47}
+      \strng{authorfullhashraw}{a6f1c6112295cf25753e353fbd801e47}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Circulation}
+      \field{number}{18}
+      \field{title}{Logistic Regression}
+      \field{volume}{117}
+      \field{year}{2008}
+      \field{pages}{2395\bibrangedash 2399}
+      \range{pages}{5}
+      \verb{doi}
+      \verb 10.1161/CIRCULATIONAHA.106.682658
+      \endverb
+      \verb{eprint}
+      \verb https://www.ahajournals.org/doi/pdf/10.1161/CIRCULATIONAHA.106.682658
+      \endverb
+      \verb{urlraw}
+      \verb https://www.ahajournals.org/doi/abs/10.1161/CIRCULATIONAHA.106.682658
+      \endverb
+      \verb{url}
+      \verb https://www.ahajournals.org/doi/abs/10.1161/CIRCULATIONAHA.106.682658
+      \endverb
+    \endentry
+    \entry{Li.2018}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=c13d39254f853ff1bb03890a7c266e15}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Zhiqiang},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=ca6b7816938dc208f5b3a9092f3feec5}{%
+           family={Jing},
+           familyi={J\bibinitperiod},
+           given={Xiao-Yuan},
+           giveni={X\bibinithyphendelim Y\bibinitperiod}}}%
+        {{hash=b81868ae21661e59cead6a0a777b1d9c}{%
+           family={Zhu},
+           familyi={Z\bibinitperiod},
+           given={Xiaoke},
+           giveni={X\bibinitperiod}}}%
+      }
+      \strng{namehash}{52e3730a3dc53df6637e82025c1e4e8a}
+      \strng{fullhash}{52e3730a3dc53df6637e82025c1e4e8a}
+      \strng{fullhashraw}{52e3730a3dc53df6637e82025c1e4e8a}
+      \strng{bibnamehash}{52e3730a3dc53df6637e82025c1e4e8a}
+      \strng{authorbibnamehash}{52e3730a3dc53df6637e82025c1e4e8a}
+      \strng{authornamehash}{52e3730a3dc53df6637e82025c1e4e8a}
+      \strng{authorfullhash}{52e3730a3dc53df6637e82025c1e4e8a}
+      \strng{authorfullhashraw}{52e3730a3dc53df6637e82025c1e4e8a}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IET Software}
+      \field{number}{3}
+      \field{title}{Progress on approaches to software defect prediction}
+      \field{volume}{12}
+      \field{year}{2018}
+      \field{pages}{161\bibrangedash 175}
+      \range{pages}{15}
+      \verb{doi}
+      \verb https://doi.org/10.1049/iet-sen.2017.0148
+      \endverb
+      \verb{urlraw}
+      \verb https://ietresearch.onlinelibrary.wiley.com/doi/abs/10.1049/iet-sen.2017.0148
+      \endverb
+      \verb{url}
+      \verb https://ietresearch.onlinelibrary.wiley.com/doi/abs/10.1049/iet-sen.2017.0148
+      \endverb
+    \endentry
+    \entry{Marlina.2016}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=20e6e9a6f069db22c4e6a350309fcdaf}{%
+           family={Marlina},
+           familyi={M\bibinitperiod},
+           given={Leni},
+           giveni={L\bibinitperiod}}}%
+        {{hash=82d621c3e9f3e87a2ae49cb82ea0bd13}{%
+           family={Muslim},
+           familyi={M\bibinitperiod},
+           given={Muslim},
+           giveni={M\bibinitperiod}}}%
+        {{hash=b005ddfe253be4eda13c4bf1fc3d0e1f}{%
+           family={Siahaan},
+           familyi={S\bibinitperiod},
+           given={Andysah\bibnamedelimb Putera\bibnamedelima Utama},
+           giveni={A\bibinitperiod\bibinitdelim P\bibinitperiod\bibinitdelim U\bibinitperiod}}}%
+      }
+      \strng{namehash}{2489e4386f415834387c30b0d6d9093f}
+      \strng{fullhash}{2489e4386f415834387c30b0d6d9093f}
+      \strng{fullhashraw}{2489e4386f415834387c30b0d6d9093f}
+      \strng{bibnamehash}{2489e4386f415834387c30b0d6d9093f}
+      \strng{authorbibnamehash}{2489e4386f415834387c30b0d6d9093f}
+      \strng{authornamehash}{2489e4386f415834387c30b0d6d9093f}
+      \strng{authorfullhash}{2489e4386f415834387c30b0d6d9093f}
+      \strng{authorfullhashraw}{2489e4386f415834387c30b0d6d9093f}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{International Journal of Emerging Trends and Technology in Computer Science}
+      \field{month}{09}
+      \field{title}{Data Mining Classification Comparison (Naïve Bayes and C4.5 Algorithms)}
+      \field{volume}{38}
+      \field{year}{2016}
+      \field{pages}{380\bibrangedash 383}
+      \range{pages}{4}
+      \verb{doi}
+      \verb 10.14445/22315381/IJETT-V38P268
+      \endverb
+    \endentry
+    \entry{McCabe.1976}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=000ea00a0113798d167ac8dfa03fe388}{%
+           family={McCabe},
+           familyi={M\bibinitperiod},
+           given={T.J.},
+           giveni={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{000ea00a0113798d167ac8dfa03fe388}
+      \strng{fullhash}{000ea00a0113798d167ac8dfa03fe388}
+      \strng{fullhashraw}{000ea00a0113798d167ac8dfa03fe388}
+      \strng{bibnamehash}{000ea00a0113798d167ac8dfa03fe388}
+      \strng{authorbibnamehash}{000ea00a0113798d167ac8dfa03fe388}
+      \strng{authornamehash}{000ea00a0113798d167ac8dfa03fe388}
+      \strng{authorfullhash}{000ea00a0113798d167ac8dfa03fe388}
+      \strng{authorfullhashraw}{000ea00a0113798d167ac8dfa03fe388}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Software Engineering}
+      \field{number}{4}
+      \field{title}{A Complexity Measure}
+      \field{volume}{SE-2}
+      \field{year}{1976}
+      \field{pages}{308\bibrangedash 320}
+      \range{pages}{13}
+    \endentry
+    \entry{MockusVotta.2000}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{hash=f402d97cb697dea846ee26af7d520973}{%
+           family={Mockus},
+           familyi={M\bibinitperiod}}}%
+        {{hash=979fe0c49488b9acaec455533b7b6b7e}{%
+           family={Votta},
+           familyi={V\bibinitperiod}}}%
+      }
+      \strng{namehash}{d403c022d115b646d5a5da24573b41db}
+      \strng{fullhash}{d403c022d115b646d5a5da24573b41db}
+      \strng{fullhashraw}{d403c022d115b646d5a5da24573b41db}
+      \strng{bibnamehash}{d403c022d115b646d5a5da24573b41db}
+      \strng{authorbibnamehash}{d403c022d115b646d5a5da24573b41db}
+      \strng{authornamehash}{d403c022d115b646d5a5da24573b41db}
+      \strng{authorfullhash}{d403c022d115b646d5a5da24573b41db}
+      \strng{authorfullhashraw}{d403c022d115b646d5a5da24573b41db}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings 2000 International Conference on Software Maintenance}
+      \field{title}{Identifying reasons for software changes using historic databases}
+      \field{year}{2000}
+      \field{pages}{120\bibrangedash 130}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.1109/ICSM.2000.883028
+      \endverb
+      \keyw{Reverse engineering}
+    \endentry
+    \entry{Nam.2014}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=02f4aaa5e3a147f471c0da2530584703}{%
+           family={Nam},
+           familyi={N\bibinitperiod},
+           given={Jaechang},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Citeseer}%
+      }
+      \strng{namehash}{02f4aaa5e3a147f471c0da2530584703}
+      \strng{fullhash}{02f4aaa5e3a147f471c0da2530584703}
+      \strng{fullhashraw}{02f4aaa5e3a147f471c0da2530584703}
+      \strng{bibnamehash}{02f4aaa5e3a147f471c0da2530584703}
+      \strng{authorbibnamehash}{02f4aaa5e3a147f471c0da2530584703}
+      \strng{authornamehash}{02f4aaa5e3a147f471c0da2530584703}
+      \strng{authorfullhash}{02f4aaa5e3a147f471c0da2530584703}
+      \strng{authorfullhashraw}{02f4aaa5e3a147f471c0da2530584703}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Department of Compter Science and Engineerning, The Hong Kong University of Science and Technology, Tech. Rep}
+      \field{title}{Survey on software defect prediction}
+      \field{year}{2014}
+    \endentry
+    \entry{Ruggieri.2002}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=0067d2a6fb8c5e93e5deacd763daceaa}{%
+           family={Ruggieri},
+           familyi={R\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{0067d2a6fb8c5e93e5deacd763daceaa}
+      \strng{fullhash}{0067d2a6fb8c5e93e5deacd763daceaa}
+      \strng{fullhashraw}{0067d2a6fb8c5e93e5deacd763daceaa}
+      \strng{bibnamehash}{0067d2a6fb8c5e93e5deacd763daceaa}
+      \strng{authorbibnamehash}{0067d2a6fb8c5e93e5deacd763daceaa}
+      \strng{authornamehash}{0067d2a6fb8c5e93e5deacd763daceaa}
+      \strng{authorfullhash}{0067d2a6fb8c5e93e5deacd763daceaa}
+      \strng{authorfullhashraw}{0067d2a6fb8c5e93e5deacd763daceaa}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Knowledge and Data Engineering}
+      \field{number}{2}
+      \field{title}{Efficient C4.5 [classification algorithm]}
+      \field{volume}{14}
+      \field{year}{2002}
+      \field{pages}{438\bibrangedash 444}
+      \range{pages}{7}
+      \verb{doi}
+      \verb 10.1109/69.991727
+      \endverb
+    \endentry
+    \entry{Schneider.2023}{inbook}{}{}
+      \name{author}{1}{}{%
+        {{hash=663d61beb12939dc93c26763775088fb}{%
+           family={Schneider},
+           familyi={S\bibinitperiod},
+           given={Lisa\bibnamedelima Christina},
+           giveni={L\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Wiesbaden}%
+      }
+      \list{publisher}{1}{%
+        {Springer Fachmedien Wiesbaden}%
+      }
+      \strng{namehash}{663d61beb12939dc93c26763775088fb}
+      \strng{fullhash}{663d61beb12939dc93c26763775088fb}
+      \strng{fullhashraw}{663d61beb12939dc93c26763775088fb}
+      \strng{bibnamehash}{663d61beb12939dc93c26763775088fb}
+      \strng{authorbibnamehash}{663d61beb12939dc93c26763775088fb}
+      \strng{authornamehash}{663d61beb12939dc93c26763775088fb}
+      \strng{authorfullhash}{663d61beb12939dc93c26763775088fb}
+      \strng{authorfullhashraw}{663d61beb12939dc93c26763775088fb}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Das MAI-Tool als Untersuchungsinstrument von Lösungsprozessen beim mathematischen Modellieren}
+      \field{isbn}{978-3-658-41732-1}
+      \field{title}{Einführung in Machine Learning}
+      \field{year}{2023}
+      \field{pages}{175\bibrangedash 179}
+      \range{pages}{5}
+      \verb{doi}
+      \verb 10.1007/978-3-658-41732-1_11
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1007/978-3-658-41732-1_11
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1007/978-3-658-41732-1_11
+      \endverb
+    \endentry
+    \entry{Sherer.1995}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=8465027dd701c9f191449773dec73da0}{%
+           family={Sherer},
+           familyi={S\bibinitperiod},
+           given={Susan\bibnamedelima A.},
+           giveni={S\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+      }
+      \strng{namehash}{8465027dd701c9f191449773dec73da0}
+      \strng{fullhash}{8465027dd701c9f191449773dec73da0}
+      \strng{fullhashraw}{8465027dd701c9f191449773dec73da0}
+      \strng{bibnamehash}{8465027dd701c9f191449773dec73da0}
+      \strng{authorbibnamehash}{8465027dd701c9f191449773dec73da0}
+      \strng{authornamehash}{8465027dd701c9f191449773dec73da0}
+      \strng{authorfullhash}{8465027dd701c9f191449773dec73da0}
+      \strng{authorfullhashraw}{8465027dd701c9f191449773dec73da0}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{0164-1212}
+      \field{journaltitle}{Journal of Systems and Software}
+      \field{number}{2}
+      \field{title}{Software fault prediction}
+      \field{volume}{29}
+      \field{year}{1995}
+      \field{pages}{97\bibrangedash 105}
+      \range{pages}{9}
+      \verb{doi}
+      \verb https://doi.org/10.1016/0164-1212(94)00051-N
+      \endverb
+      \verb{urlraw}
+      \verb https://www.sciencedirect.com/science/article/pii/016412129400051N
+      \endverb
+      \verb{url}
+      \verb https://www.sciencedirect.com/science/article/pii/016412129400051N
+      \endverb
+    \endentry
+    \entry{Taskeen.2023}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=5c9087e9722ef440fb774fb0f9e46285}{%
+           family={Taskeen},
+           familyi={T\bibinitperiod},
+           given={Anam},
+           giveni={A\bibinitperiod}}}%
+        {{hash=da92606238d3ef6239d17e597781b8fb}{%
+           family={Khan},
+           familyi={K\bibinitperiod},
+           given={Saif\bibnamedelimb Ur\bibnamedelima Rehman},
+           giveni={S\bibinitperiod\bibinitdelim U\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+        {{hash=3c032b919643208a3c159759616e98cb}{%
+           family={Felix},
+           familyi={F\bibinitperiod},
+           given={Ebubeogu\bibnamedelima Amarachukwu},
+           giveni={E\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+      }
+      \strng{namehash}{619c52260ee0cebbef3b4c5d12c2835c}
+      \strng{fullhash}{619c52260ee0cebbef3b4c5d12c2835c}
+      \strng{fullhashraw}{619c52260ee0cebbef3b4c5d12c2835c}
+      \strng{bibnamehash}{619c52260ee0cebbef3b4c5d12c2835c}
+      \strng{authorbibnamehash}{619c52260ee0cebbef3b4c5d12c2835c}
+      \strng{authornamehash}{619c52260ee0cebbef3b4c5d12c2835c}
+      \strng{authorfullhash}{619c52260ee0cebbef3b4c5d12c2835c}
+      \strng{authorfullhashraw}{619c52260ee0cebbef3b4c5d12c2835c}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Software: Evolution and Process}
+      \field{number}{12}
+      \field{title}{A research landscape on software defect prediction}
+      \field{volume}{35}
+      \field{year}{2023}
+      \field{pages}{e2549}
+      \range{pages}{-1}
+      \verb{doi}
+      \verb https://doi.org/10.1002/smr.2549
+      \endverb
+      \verb{eprint}
+      \verb https://onlinelibrary.wiley.com/doi/pdf/10.1002/smr.2549
+      \endverb
+      \verb{urlraw}
+      \verb https://onlinelibrary.wiley.com/doi/abs/10.1002/smr.2549
+      \endverb
+      \verb{url}
+      \verb https://onlinelibrary.wiley.com/doi/abs/10.1002/smr.2549
+      \endverb
+    \endentry
+    \entry{Urban.1993}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=8c329038477209c1f255c5f9e4e552f4}{%
+           family={Urban},
+           familyi={U\bibinitperiod},
+           given={Dieter},
+           giveni={D\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Berlin, Boston}%
+      }
+      \list{publisher}{1}{%
+        {De Gruyter Oldenbourg}%
+      }
+      \strng{namehash}{8c329038477209c1f255c5f9e4e552f4}
+      \strng{fullhash}{8c329038477209c1f255c5f9e4e552f4}
+      \strng{fullhashraw}{8c329038477209c1f255c5f9e4e552f4}
+      \strng{bibnamehash}{8c329038477209c1f255c5f9e4e552f4}
+      \strng{authorbibnamehash}{8c329038477209c1f255c5f9e4e552f4}
+      \strng{authornamehash}{8c329038477209c1f255c5f9e4e552f4}
+      \strng{authorfullhash}{8c329038477209c1f255c5f9e4e552f4}
+      \strng{authorfullhashraw}{8c329038477209c1f255c5f9e4e552f4}
+      \field{sortinit}{U}
+      \field{sortinithash}{6901a00e45705986ee5e7ca9fd39adca}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{9783110510041}
+      \field{title}{Statistische Verfahren zur Analyse von Modellen mit qualitativen Response-Variablen}
+      \field{year}{1993}
+      \verb{doi}
+      \verb doi:10.1515/9783110510041
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1515/9783110510041
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1515/9783110510041
+      \endverb
+    \endentry
+    \entry{Wahono.2015}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=42c00b2e6d762bd99880fb7c17221212}{%
+           family={Wahono},
+           familyi={W\bibinitperiod},
+           given={Romi},
+           giveni={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{42c00b2e6d762bd99880fb7c17221212}
+      \strng{fullhash}{42c00b2e6d762bd99880fb7c17221212}
+      \strng{fullhashraw}{42c00b2e6d762bd99880fb7c17221212}
+      \strng{bibnamehash}{42c00b2e6d762bd99880fb7c17221212}
+      \strng{authorbibnamehash}{42c00b2e6d762bd99880fb7c17221212}
+      \strng{authornamehash}{42c00b2e6d762bd99880fb7c17221212}
+      \strng{authorfullhash}{42c00b2e6d762bd99880fb7c17221212}
+      \strng{authorfullhashraw}{42c00b2e6d762bd99880fb7c17221212}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Software Engineering}
+      \field{month}{05}
+      \field{title}{A Systematic Literature Review of Software Defect Prediction: Research Trends, Datasets, Methods and Frameworks}
+      \field{volume}{1}
+      \field{year}{2015}
+    \endentry
+    \entry{Wickramasinghe.2021}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=a01edd1d6b4ace315d85abaa04cb8b0c}{%
+           family={Wickramasinghe},
+           familyi={W\bibinitperiod},
+           given={Indika},
+           giveni={I\bibinitperiod}}}%
+        {{hash=6c53f5469e373a7dc3dc7d2348f4d7bf}{%
+           family={Kalutarage},
+           familyi={K\bibinitperiod},
+           given={Harsha},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{c5cd8dd0aa0b6caae770c2c1fbfd16df}
+      \strng{fullhash}{c5cd8dd0aa0b6caae770c2c1fbfd16df}
+      \strng{fullhashraw}{c5cd8dd0aa0b6caae770c2c1fbfd16df}
+      \strng{bibnamehash}{c5cd8dd0aa0b6caae770c2c1fbfd16df}
+      \strng{authorbibnamehash}{c5cd8dd0aa0b6caae770c2c1fbfd16df}
+      \strng{authornamehash}{c5cd8dd0aa0b6caae770c2c1fbfd16df}
+      \strng{authorfullhash}{c5cd8dd0aa0b6caae770c2c1fbfd16df}
+      \strng{authorfullhashraw}{c5cd8dd0aa0b6caae770c2c1fbfd16df}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Soft Computing}
+      \field{month}{02}
+      \field{title}{Naive Bayes: applications, variations and vulnerabilities: a review of literature with code snippets for implementation Indika}
+      \field{volume}{24}
+      \field{year}{2021}
+      \verb{doi}
+      \verb 10.1007/s00500-020-05297-6
+      \endverb
+    \endentry
+    \entry{WolfBest.2010}{book}{}{}
+      \name{author}{2}{}{%
+        {{hash=75655510a674b681ecffa436081d1e87}{%
+           family={Wolf},
+           familyi={W\bibinitperiod},
+           given={Christof},
+           giveni={C\bibinitperiod}}}%
+        {{hash=01281aa97415620c505ef3b1c762db20}{%
+           family={Best},
+           familyi={B\bibinitperiod},
+           given={Henning},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{9745c5f672bd234fdeb8daa077603a69}
+      \strng{fullhash}{9745c5f672bd234fdeb8daa077603a69}
+      \strng{fullhashraw}{9745c5f672bd234fdeb8daa077603a69}
+      \strng{bibnamehash}{9745c5f672bd234fdeb8daa077603a69}
+      \strng{authorbibnamehash}{9745c5f672bd234fdeb8daa077603a69}
+      \strng{authornamehash}{9745c5f672bd234fdeb8daa077603a69}
+      \strng{authorfullhash}{9745c5f672bd234fdeb8daa077603a69}
+      \strng{authorfullhashraw}{9745c5f672bd234fdeb8daa077603a69}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{VS Verlag für Sozialwissenschaften eBooks}
+      \field{month}{1}
+      \field{title}{Handbuch der sozialwissenschaftlichen Datenanalyse}
+      \field{year}{2010}
+      \verb{doi}
+      \verb 10.1007/978-3-531-92038-2
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1007/978-3-531-92038-2
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1007/978-3-531-92038-2
+      \endverb
+    \endentry
+    \entry{Zhang.2004}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{hash=19dbc5beae2d592ebad24f7b07c64e57}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Harry},
+           giveni={H\bibinitperiod}}}%
+        {{hash=2318cdd5cc7a3d503ce79ba994490049}{%
+           family={Su},
+           familyi={S\bibinitperiod},
+           given={Jiang},
+           giveni={J\bibinitperiod}}}%
+      }
+      \name{editor}{4}{}{%
+        {{hash=5e1c29e4163df3970ddd3f9e20fef0e4}{%
+           family={Boulicaut},
+           familyi={B\bibinitperiod},
+           given={Jean-François},
+           giveni={J\bibinithyphendelim F\bibinitperiod}}}%
+        {{hash=2f19810cf26d0c7b8b6c5c57eba12eeb}{%
+           family={Esposito},
+           familyi={E\bibinitperiod},
+           given={Floriana},
+           giveni={F\bibinitperiod}}}%
+        {{hash=7b5335e9010800b63f5c2959f076d90f}{%
+           family={Giannotti},
+           familyi={G\bibinitperiod},
+           given={Fosca},
+           giveni={F\bibinitperiod}}}%
+        {{hash=a2cc2c3b41c34d28b00e8b61bf830b42}{%
+           family={Pedreschi},
+           familyi={P\bibinitperiod},
+           given={Dino},
+           giveni={D\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Berlin, Heidelberg}%
+      }
+      \list{publisher}{1}{%
+        {Springer Berlin Heidelberg}%
+      }
+      \strng{namehash}{6190ddd877c7a1b0e3c76ab32faa49cc}
+      \strng{fullhash}{6190ddd877c7a1b0e3c76ab32faa49cc}
+      \strng{fullhashraw}{6190ddd877c7a1b0e3c76ab32faa49cc}
+      \strng{bibnamehash}{6190ddd877c7a1b0e3c76ab32faa49cc}
+      \strng{authorbibnamehash}{6190ddd877c7a1b0e3c76ab32faa49cc}
+      \strng{authornamehash}{6190ddd877c7a1b0e3c76ab32faa49cc}
+      \strng{authorfullhash}{6190ddd877c7a1b0e3c76ab32faa49cc}
+      \strng{authorfullhashraw}{6190ddd877c7a1b0e3c76ab32faa49cc}
+      \strng{editorbibnamehash}{d839e799285678b1c6ad2e98f177ad06}
+      \strng{editornamehash}{d839e799285678b1c6ad2e98f177ad06}
+      \strng{editorfullhash}{8cdcdce4916a177045da47d92fcdfc16}
+      \strng{editorfullhashraw}{8cdcdce4916a177045da47d92fcdfc16}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Machine Learning: ECML 2004}
+      \field{isbn}{978-3-540-30115-8}
+      \field{title}{Naive Bayesian Classifiers for Ranking}
+      \field{year}{2004}
+      \field{pages}{501\bibrangedash 512}
+      \range{pages}{12}
+    \endentry
+    \entry{Zimmermann.2009}{inproceedings}{}{}
+      \name{author}{5}{}{%
+        {{hash=9bfbc841af43915c12169734f59a4e7b}{%
+           family={Zimmermann},
+           familyi={Z\bibinitperiod},
+           given={Thomas},
+           giveni={T\bibinitperiod}}}%
+        {{hash=6ba3a35650ec296ab02f441c92f91724}{%
+           family={Nagappan},
+           familyi={N\bibinitperiod},
+           given={Nachiappan},
+           giveni={N\bibinitperiod}}}%
+        {{hash=10d249a153a0feb15e15bf47eebf662f}{%
+           family={Gall},
+           familyi={G\bibinitperiod},
+           given={Harald},
+           giveni={H\bibinitperiod}}}%
+        {{hash=1a550acb7d0e4d8b66b3b5ba6fe585e4}{%
+           family={Giger},
+           familyi={G\bibinitperiod},
+           given={Emanuel},
+           giveni={E\bibinitperiod}}}%
+        {{hash=b0e20e5ae6e1892a688dfba455fc907d}{%
+           family={Murphy},
+           familyi={M\bibinitperiod},
+           given={Brendan},
+           giveni={B\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Amsterdam, The Netherlands}%
+      }
+      \list{publisher}{1}{%
+        {Association for Computing Machinery}%
+      }
+      \strng{namehash}{a7d4c1af361ddbe80ed975ceee561d34}
+      \strng{fullhash}{cac9fab8085dda8d23fde6b5c5cd5ed0}
+      \strng{fullhashraw}{cac9fab8085dda8d23fde6b5c5cd5ed0}
+      \strng{bibnamehash}{a7d4c1af361ddbe80ed975ceee561d34}
+      \strng{authorbibnamehash}{a7d4c1af361ddbe80ed975ceee561d34}
+      \strng{authornamehash}{a7d4c1af361ddbe80ed975ceee561d34}
+      \strng{authorfullhash}{cac9fab8085dda8d23fde6b5c5cd5ed0}
+      \strng{authorfullhashraw}{cac9fab8085dda8d23fde6b5c5cd5ed0}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the 7th Joint Meeting of the European Software Engineering Conference and the ACM SIGSOFT Symposium on The Foundations of Software Engineering}
+      \field{isbn}{9781605580012}
+      \field{series}{ESEC/FSE '09}
+      \field{title}{Cross-project defect prediction: a large scale experiment on data vs. domain vs. process}
+      \field{year}{2009}
+      \field{pages}{91\bibrangedash 100}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1145/1595696.1595713
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1145/1595696.1595713
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1145/1595696.1595713
+      \endverb
+      \keyw{prediction quality,logistic regression,defect prediction,decision trees,cross-project,churn}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

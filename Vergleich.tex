@@ -1,0 +1,512 @@
+\chapter{Bewertung verschiedener Modelle zur Defect Prediction}
+Dieser Abschnitt der Arbeit befasst sich mit der Visualisierung und Auswertung der vorher extrahierten Daten. Es werden die Modelle konstruiert und anschließend mithilfe der Klassifizierungsmatrix und den dazu passenden Werten zur Gütebewertung evaluiert.
+
+\section{Allgemeines Vorgehen}
+Da sich nachfolgend die Vorgehensweise der Modellkonstruktion wiederholt und sich nur die jeweiligen Kennzahlen unterscheiden, wird folgend das Vorgehen allgemein beschrieben. Anschließend werden die Ergebnisse präsentiert, visualisiert und anschließend, im letzten Abschnitt des Kapitels, bewertet.   
+\subsection{Lineare Regression}
+Um an das Modell mit den Metrikwerten aus 3.4 zu gelangen, werden gleiche Werte gruppiert. Darauffolgend werden Raten herausgearbeitet, wie viele der Dateien mit dem Wert x der Metrik anteilig einen Bug beinhalten.\\
+Die Raten werden dann zusammen mit den zugehörigen Werten in einer Excel Tabelle eingetragen und ausgewertet. Die Auswertung erfolgt über die Excel Funktion
+\begin{center}
+    \texttt{=RGP([Raten];[Metrikwerte])},
+\end{center}
+die eine Abschätzung mithilfe der Methode der kleinsten Quadrate vornimmt. Dadurch erhält man die Regressionskoeffizienten. Die Funktion mit den Koeffizienten kann dann genutzt werden, um die Werte vorherzusagen.
+
+\subsection{Logistische Regression}
+Das Abschätzverfahren für die Maximum Likelihood ist enorm aufwändig. Daher wurde entschieden, die Koeffizienten mithilfe eines Online Tools zu schätzen. Hierfür wurde die Website blue stats verwendet \cite{BlueStats}.
+Zur Schätzung werden die Rohdaten genutzt, welche in ihrer Masse zu viel für eine tabellarische Darstellung sind. Die geschätzten Regressionskoeffizienten werden dann wiederum in die Funktion eingetragen. So erhält man die Regressionsfunktion und die Regressionskurve, welche die Vorhersage beschreibt. 
+
+\section{Codemetrikbasierende Modelle}
+
+\subsection{Lines of Code} 
+Um die Metrik in dieselbe Dimension umzuwandeln, in der die anderen untersuchten Metriken vertreten sind, wird LOC in der Modellentwicklung durch 1000 geteilt.\\
+\subsubsection{Lineare Regression}
+\begin{center}
+    \begin{tabular}[h]{|wc{0.2cm}||*{11}{wc{1cm}|}}
+        \hline
+        a & 250 & 750 & 1250 & 1750 & 2250 & 2750 & 3250 & 3750 & 4250 & 4750 & 5250\\
+        \hline
+        b & 0,067 & 0,267 & 0,237 & 0,487 & 0,429 & 0,571 & 0,727 & 0,667 & 0,714 & 1 & 1\\
+        \hline
+    \end{tabular}
+    \hfill \break
+    \begin{tabular}[h]{|wc{0.2cm}||*{11}{wc{1cm}|}}
+        \hline
+        a & 5750 & 6750 & 7250 & 8750 & 9250 & 16750 & 57250 & 86250\\
+        \hline
+        b & 1 & 1 & 1 & 1 & 1 & 0 & 0 & 0\\
+        \hline
+    \end{tabular}
+    \hfill \break
+    \captionof{table}{Bug-Raten für die LOC-Werte, wobei a = LOC und b = Rate an fehlerhaften Dateien}
+\end{center}
+Die Werte werden bei dieser Metrik in 500er-Gruppen unterteilt und der mittlere Wert dieser Gruppe wird als x-Wert angetragen. Nach Eingabe der Werte aus Tabelle 4.1 erhält man die Regressionskoeffizienten \(\beta_1\) = 0.691164454 und \(\beta_2\) = -0.008613909. So ergibt sich die Regressionsfunktion: 
+\[y=0,691164454+(-0,008613909)x\]
+Wie sich erkennen lässt, hat die Funktion einen vergleichsweise hohen y-Achsenabschnitt und fällt stetig. Dieser Verlauf ist nicht repräsentativ für die Menge der Daten, wie in Abbildung 4.1 zu erkennen ist.\\ 
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\textwidth]{LOC_lin.png}
+    \captionof{figure}{Datenverteilung und  Regressionsfunktion (grün) für die lineare Regression mit der Metrik LOC}
+\end{figure}\\
+Die höchsten drei x-Werte sorgen hier für die Verzerrung, da sie weit vom Rest der Werte entfernt liegen. 
+
+
+
+\subsubsection{Logistische Regression}
+Nach Auswertung der Rohdaten mit dem Maximum-Likelihood-Verfahren ergeben sich die Koeffizienten \(\beta_1\) = -1.6440 und \(\beta_2\) = 0.0763. Daraus folgt die Regressionsfunktion:
+\[\frac{1}{1+e^{-(-1,6440+0,0763x)}}\]
+Wie in Abbildung 4.2 zu erkennen ist, repräsentiert die Regressionsfunktion erneut nicht den Großteil der Daten. Dies könnte wie bei der Untersuchung der linearen Variante an den drei stark abweichenden Werten liegen.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\textwidth]{LOC_log.png}
+    \captionof{figure}{Datenverteilung und  Regressionsfunktion (lila) für die logistische Regression mit der Metrik LOC}
+\end{figure}
+
+\subsubsection{Anpassung der LOC Daten}
+Aus dem Grund, dass, wie oben beschrieben, die Regressionskurve oder -gerade sehr wenig repräsentativ für die tatsächlich vorliegenden Daten ist, werden die angesprochenen drei Extremwerte nun aus dem Datensatz entfernt und dieselbe Untersuchung erneut durchgeführt. Diese Prozedur soll zu einem anderen, die Werte besser darstellenden, Ergebnis kommen.\\ 
+\\
+Die Koeffizienten nach den Schätzungen lauten \(\beta_1\) = 0,250922826 und \(\beta_2\) = 0,105165217 für das lineare und \(\beta_1\) = -2,5334 und \(\beta_2\) = 1,1686 für das logistische Modell. Daraus folgen die Gerade:
+\[y=0,250922826+(-0,105165217)x \]
+und die Kurve: 
+\[\frac{1}{1+e^{-(-2,5334+1,1686x)}}\]
+Wie in den Abbildungen 4.3 und 4.4 zu sehen ist, werden die angetragenen Daten jetzt sowohl durch die Regressionsgerade als auch durch die -kurve wesentlich besser approximiert als zuvor.
+\\
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{aLOC_lin.png}
+    \captionof{figure}{Datenverteilung und  Regressionsfunktion (rot) für die lineare Regression mit der angepassten LOC}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{aLOC_log.png}
+    \captionof{figure}{Datenverteilung und  Regressionsfunktion (rot) für die logistische Regression mit der angepassten LOC}
+\end{figure}
+\newpage
+
+
+
+
+
+
+
+\subsection{Zyklomatische Komplexität}
+\subsubsection{Lineare Regression}
+\begin{center}
+    \begin{tabular}[h]{|wc{0.2cm}||*{11}{wc{1cm}|}}
+        \hline
+        a & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11\\
+        \hline
+        b & 0,032 & 0,074 & 0,099 & 0,12 & 0,186 & 0,25 & 0,426 & 0,289 & 0,333 & 0,2 & 0,214\\
+        \hline
+    \end{tabular}
+    \hfill 
+    
+    \begin{tabular}[h]{|wc{0.2cm}||*{11}{wc{1cm}|}}
+        \hline
+        a & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20 & 21 & 22\\
+        \hline
+        b & 0,556 & 0,375 & 0 & 0,6 & 0,333 & 1 & 0,167 & 1 & 0 & 0 & 1\\
+        \hline
+    \end{tabular}
+    \hfill 
+    
+    \begin{tabular}[h]{|wc{0.2cm}||*{6}{wc{1cm}|}}
+        \hline
+        a & 26 & 27 & 35 \\
+        \hline
+        b & 1 & 0 & 1 \\
+        \hline
+    \end{tabular}
+    \hfill \break
+    \captionof{table}{Bug-Raten für die Komplexitäts-Werte, wobei a = Zyklomatische Komplexität und b = Rate an fehlerhaften Dateien}
+\end{center}
+Die Komplexität ergibt sich bei lizard aus dem Durchschnitt der Komplexitäten der einzelnen Methoden der Code-Dateien. Da man dadurch Float Werte erhält, werden diese gerundet und so kategorisiert, dass die Werte in Tabelle 4.2 entstehen. \\
+Aus der Schätzung ergeben sich dann die linearen Koeffizienten \(\beta_1\) = 0.080340452 und \\ \(\beta_2\) = 0.021247767 und somit die Funktion 
+\[y=0,080340452+0,021247767x \]
+Der Verlauf dieser ist im Graphen in der Abbildung 4.5 dargestellt.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\textwidth]{Comp_lin.png}
+    \captionof{figure}{Datenverteilung und  Regressionsfunktion (grün) für die lineare Regression mit der Zyklomatischen Komplexität}
+\end{figure}
+
+
+\subsubsection{Logistische Regression}
+
+Mit den gefundenen Regressionskoeffizienten \(\beta_1\) = -2,4464 und \(\beta_2\) = 0.1556 kommt man zu der Funktion:
+\[\frac{1}{1+e^{-(-2.4464+0,1556x)}}\]
+Zu sehen ist die Funktion in Abbildung 4.6. Da eine sehr große Streuung der Werte vorliegt, ist es rein durch die optische Analyse schwer zu sagen, wie repräsentativ und vorhersagbar diese ist. 
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{Comp_log.png}
+    \captionof{figure}{Datenverteilung und  Regressionsfunktion (blau) für die logistische Regression mit der Zyklomatischen Komplexität}
+\end{figure}
+
+
+
+\newpage
+\section{Prozessmetrikbasierende Modelle}
+Die Prozessmetriken, die untersucht werden, sind direkt aus den svn log Daten entnommen und es bedarf keiner weiteren Anpassung durch gruppieren und/oder runden.
+\subsection{Number of Commits}
+\subsubsection{Lineare Regression}
+\begin{center}
+    \begin{tabular}[h]{|wc{0.2cm}||*{11}{wc{1cm}|}}
+        \hline
+        a & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11\\
+        \hline
+        b & 0,111 & 0,117 & 0,148 & 0,214 & 0,25 & 0,2 & 0,6 & 0,75 & 0,5 & 0,5 & 0,8\\
+        \hline
+    \end{tabular}
+    \hfill 
+    
+    \begin{tabular}[h]{|wc{0.2cm}||*{11}{wc{1cm}|}}
+        \hline
+        a & 12 & 13 & 14 & 15 & 16 & 19 & 21 & 22 & 23 & 24 & 25\\
+        \hline
+        b & 1 & 1 & 0,667 & 0,6 & 1 & 1 & 0 & 1 & 1 & 1 & 1\\
+        \hline
+    \end{tabular}
+    \hfill 
+    
+    \begin{tabular}[h]{|wc{0.2cm}||*{6}{wc{1cm}|}}
+        \hline
+        a & 34 & 36 & 39 & 41 & 43 \\
+        \hline
+        b & 1 & 0 & 0 & 0,5 & 1 \\
+        \hline
+    \end{tabular}
+    \hfill \break
+    \captionof{table}{Bug-Raten für die Number of Commits Werte, wobei a = Number of Commits und b = Rate an fehlerhaften Dateien}
+\end{center}
+Aus den Werten der obigen Tabelle 4.3 ergeben sich durch lineare Regression die Beta-Werte \(\beta_1\) = 0,469817841 und \(\beta_2\) = 0,007066778. Daraus leitet sich die Regressionsfunktion:
+\[y=0,469817841+0,007066778x \] 
+ab. In der Abbildung 4.7 lässt sich wieder der Verlauf der Funktion untersuchen und man sieht, dass die Werte im höheren Bereich weit von der Geraden entfernt sind. Da aber wesentlich mehr Dateien einen niedrigeren Number of Commits Wert annehmen, ist die Menge der Dateien gut vertreten.  
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Noc_lin.png}
+    \captionof{figure}{Datenverteilung und  Regressionsfunktion (lila) für die lineare Regression mit der Number of Commits}
+\end{figure}
+
+
+
+
+\subsubsection{Logistische Regression}
+
+Nach Durchführung der Schätzung für die logistische Regression erhält man \(\beta_1\) = -2,1393, \\\(\beta_2\) = 0,1877 und 
+\[\frac{1}{1+e^{-(-2,1393+0,1877x)}}\]
+Dies ist in Abbildung 4.8 zu sehen.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{Noc_log.png}
+    \captionof{figure}{Datenverteilung und  Regressionsfunktion (lila) für die logistische Regression mit der Number of Commits}
+\end{figure}
+
+
+
+\newpage
+
+\subsection{Number of Committers}
+\subsubsection{Lineare Regression}
+\begin{center}
+    \begin{tabular}[h]{|wc{0.2cm}||*{8}{wc{1cm}|}}
+        \hline
+        a & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\
+        \hline
+        b & 0,117 & 0,151 & 0,481 & 0,474 & 0,818 & 0,7 & 1 & 1 \\
+        \hline
+    \end{tabular}
+    \captionof{table}{Bug-Raten für die Number of Committers Werte, wobei a = Number of Committers und b = Rate an fehlerhaften Dateien}
+\end{center}
+Die Methode der kleinsten Quadrate mit den Werten der Tabelle 4.4 ergibt die Regressionskoeffizienten \(\beta_1\) = -0,019535714 und \(\beta_2\) = 0,136035714. Somit erhält man nach Einsetzen in die allgemeine Regressionsfunktion: 
+\[y=(-0,019535714)+0,136035714x \]
+Wie in der Abbildung 4.9 zu sehen ist, handelt es sich rein optisch um die beste Approximation der angetragenen Werte, durch die Funktion, die in den untersuchten Metriken mittels linearer Regression auftritt. Das könnte daran liegen, dass eine sehr geringe Menge an verschiedenen Werten vorliegt und diese zudem noch eine geringe Streuung besitzt. 
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{NoA_lin.png}
+    \captionof{figure}{Datenverteilung und  Regressionsfunktion (grün) für die lineare Regression mit der Number of Committers}
+\end{figure}
+
+
+
+\subsubsection{Logistische Regression}
+Auch für diese Metrik werden die Koeffizienten mithilfe des Maximum-Likelihood-Verfahrens geschätzt und man erhält \(\beta_1\) = -2,8208 und \(\beta_2\) = 0,7392. Setzt man diese in die Funktion ein so sieht diese folgendermaßen aus:
+\[\frac{1}{1+e^{-(-2,8208+ 0,7392x)}}\]
+Außerdem ist die Regressionsfunktion aus demselben Grund wie bei der linearen Regression mit derselben Metrik, der niedrigen Anzahl verschiedener x-Werte, sehr genau und verläuft, wie in Abbildung 4.10 zu sehen. 
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{NoA_log.png}
+    \captionof{figure}{Datenverteilung und  Regressionsfunktion (blau) für die logistische Regression mit der Number of Committers}
+\end{figure}
+
+
+
+\newpage
+\section{Bewertung}
+Dieser Abschnitt dient zur Bewertung der vorher aufgezeigten Modelle mithilfe der Klassifizierungsmatrix und der Werte, die in Abschnitt 2.5 erklärt wurden. Dafür werden die für die Bewertung relevanten Daten erst dargestellt und interpretiert. Anschließend im letzten Unterkapitel erfolgt eine Gegenübergestellung und es wird ein Fazit gezogen.   
+
+\subsection{LOC und angepasstes LOC}
+\renewcommand{\arraystretch}{2}
+\begin{center}
+    \begin{tabular}[h]{|wc{2cm}|wc{2cm}|wc{2cm}|wc{2cm}|}
+        \cline{3-4}
+        \multicolumn{2}{c|}{} & \multicolumn{2}{c|}{vorhergesagt} \\
+        \cline{3-4}
+        \multicolumn{2}{c|}{} & defekt & bugfrei \\
+        \hline
+        \multirow{2}{*}{tatsächlich} & defekt & 150 & 0\\
+        \cline{2-4}
+        & bugfrei & 724 & 2 \\
+        \hline 
+        \multicolumn{2}{|c|}{Genauigkeit} & \multicolumn{2}{c|}{0,174}\\
+        \hline
+        \multicolumn{2}{|c|}{Präzision} & \multicolumn{2}{c|}{0,172}\\
+        \hline
+        \multicolumn{2}{|c|}{Recall} & \multicolumn{2}{c|}{1}\\
+        \hline
+        \multicolumn{2}{|c|}{F-Score} & \multicolumn{2}{c|}{0,293}\\
+        \hline
+    \end{tabular}
+    \captionof{table}{Klassifizierungsmatrix mit Evaluationswerten für lineare LOC}
+\end{center}
+
+\renewcommand{\arraystretch}{2}
+\begin{center}
+    \begin{tabular}[h]{|wc{2cm}|wc{2cm}|wc{2cm}|wc{2cm}|}
+        \cline{3-4}
+        \multicolumn{2}{c|}{} & \multicolumn{2}{c|}{vorhergesagt} \\
+        \cline{3-4}
+        \multicolumn{2}{c|}{} & defekt & bugfrei \\
+        \hline
+        \multirow{2}{*}{tatsächlich} & defekt & 0 & 150\\
+        \cline{2-4}
+        & bugfrei & 2 & 724\\
+        \hline
+        \multicolumn{2}{|c|}{Genauigkeit} & \multicolumn{2}{c|}{0,826}\\
+        \hline
+        \multicolumn{2}{|c|}{Präzision} & \multicolumn{2}{c|}{0}\\
+        \hline
+        \multicolumn{2}{|c|}{Recall} & \multicolumn{2}{c|}{0}\\
+        \hline
+        \multicolumn{2}{|c|}{F-Score} & \multicolumn{2}{c|}{---}\\
+        \hline
+    \end{tabular}
+    \captionof{table}{Klassifizierungsmatrix mit Evaluationswerten für logistische LOC}
+\end{center}
+Wie schon in der Interpretation der Datenwerte aus Abschnitt 4.2.1 erwähnt, ist LOC in einer ungefilterten Art und Weise kein guter Prädiktor. Weder mit dem linearen noch dem logistischen Regressionsverfahren. Wie aus den Tabellen 4.5 und 4.6 zu entnehmen ist, werden bei der linearen Methode fast alle Dateien als defekt vorhergesagt. Wiederum bei der logistischen fast alle als bugfrei. Letzteres führt sogar so weit, dass trotz einer hohen Genauigkeit rechnerisch kein F-Score ermittelt werden kann, da eine Division durch 0 vorliegen würde.   
+
+\begin{center}
+    \begin{tabular}[h]{|wc{2cm}|wc{2cm}|wc{2cm}|wc{2cm}|}
+        \cline{3-4}
+        \multicolumn{2}{c|}{} & \multicolumn{2}{c|}{vorhergesagt} \\
+        \cline{3-4}
+        \multicolumn{2}{c|}{} & defekt & bugfrei \\
+        \hline
+        \multirow{2}{*}{tatsächlich} & defekt & 36 & 114\\
+        \cline{2-4}
+        & bugfrei & 14 & 712\\
+        \hline
+        \multicolumn{2}{|c|}{Genauigkeit} & \multicolumn{2}{c|}{0,854}\\
+        \hline
+        \multicolumn{2}{|c|}{Präzision} & \multicolumn{2}{c|}{0,72}\\
+        \hline
+        \multicolumn{2}{|c|}{Recall} & \multicolumn{2}{c|}{0,24}\\
+        \hline
+        \multicolumn{2}{|c|}{F-Score} & \multicolumn{2}{c|}{0,36}\\
+        \hline
+    \end{tabular}
+    \captionof{table}{Klassifizierungsmatrix mit Evaluationswerten für lineare angepasste LOC }
+\end{center}
+
+\begin{center}
+    \begin{tabular}[h]{|wc{2cm}|wc{2cm}|wc{2cm}|wc{2cm}|}
+        \cline{3-4}
+        \multicolumn{2}{c|}{} & \multicolumn{2}{c|}{vorhergesagt} \\
+        \cline{3-4}
+        \multicolumn{2}{c|}{} & defekt & bugfrei \\
+        \hline
+        \multirow{2}{*}{tatsächlich} & defekt & 38 & 112\\
+        \cline{2-4}
+        & bugfrei & 20 & 706\\
+        \hline
+        \multicolumn{2}{|c|}{Genauigkeit} & \multicolumn{2}{c|}{0,848}\\
+        \hline
+        \multicolumn{2}{|c|}{Präzision} & \multicolumn{2}{c|}{0,649}\\
+        \hline
+        \multicolumn{2}{|c|}{Recall} & \multicolumn{2}{c|}{0,247}\\
+        \hline
+        \multicolumn{2}{|c|}{F-Score} & \multicolumn{2}{c|}{0,357}\\
+        \hline
+    \end{tabular}
+    \captionof{table}{Klassifizierungsmatrix mit Evaluationswerten für logistische angepasste LOC}
+\end{center}
+Das angepasste LOC-Modell besitzt dem gegenüber, wie aus den Tabellen 4.7 und 4.8 ersichtlich ist, jeweils hohe Genauigkeitswerte von ungefähr 85 \% und einen F-Score von je circa 0,36. Beide Regressionsvarianten ergeben annähernd gleiche Werte, wobei die lineare minimal besser abschneidet. 
+
+\subsection{Zyklomatische Komplexität}
+
+\begin{center}
+    \begin{tabular}[h]{|wc{2cm}|wc{2cm}|wc{2cm}|wc{2cm}|}
+        \cline{3-4}
+        \multicolumn{2}{c|}{} & \multicolumn{2}{c|}{vorhergesagt} \\
+        \cline{3-4}
+        \multicolumn{2}{c|}{} & defekt & bugfrei \\
+        \hline
+        \multirow{2}{*}{tatsächlich} & defekt & 5 & 145\\
+        \cline{2-4}
+        & bugfrei & 3 & 723\\
+        \hline
+        \multicolumn{2}{|c|}{Genauigkeit} & \multicolumn{2}{c|}{0,831}\\
+        \hline
+        \multicolumn{2}{|c|}{Präzision} & \multicolumn{2}{c|}{0,625}\\
+        \hline
+        \multicolumn{2}{|c|}{Recall} & \multicolumn{2}{c|}{0,033}\\
+        \hline
+        \multicolumn{2}{|c|}{F-Score} & \multicolumn{2}{c|}{0,063}\\
+        \hline
+    \end{tabular}
+    \captionof{table}{Klassifizierungsmatrix mit Evaluationswerten für lineare Komplexität}
+\end{center}
+
+\begin{center}
+    \begin{tabular}[h]{|wc{2cm}|wc{2cm}|wc{2cm}|wc{2cm}|}
+        \cline{3-4}
+        \multicolumn{2}{c|}{} & \multicolumn{2}{c|}{vorhergesagt} \\
+        \cline{3-4}
+        \multicolumn{2}{c|}{} & defekt & bugfrei \\
+        \hline
+        \multirow{2}{*}{tatsächlich} & defekt & 10 & 140\\
+        \cline{2-4}
+        & bugfrei & 11 & 715\\
+        \hline
+        \multicolumn{2}{|c|}{Genauigkeit} & \multicolumn{2}{c|}{0,828}\\
+        \hline
+        \multicolumn{2}{|c|}{Präzision} & \multicolumn{2}{c|}{0,476}\\
+        \hline
+        \multicolumn{2}{|c|}{Recall} & \multicolumn{2}{c|}{0,067}\\
+        \hline
+        \multicolumn{2}{|c|}{F-Score} & \multicolumn{2}{c|}{0,117}\\
+        \hline
+    \end{tabular}
+    \captionof{table}{Klassifizierungsmatrix mit Evaluationswerten für logistische Komplexität}
+\end{center}
+Bei der Komplexität werden bei beiden Varianten jeweils nur sehr wenige Dateien als defekt vorhergesagt. Das ist in den Tabellen 4.9 und 4.10 zu sehen. Trotz dessen werden Genauigkeiten von 83,1 \% beziehungsweise 82,8 \% erzielt. Zudem wird ein jedoch vergleichsweise schwacher F-Score von 0,063 und 0,117 erreicht. Betrachtet man nur die Genauigkeit, so übertrifft die lineare Regressionsfunktion die logistische. Nimmt man aber den F-Score in die Betrachtung mit auf, so ist die logistische Variante die bessere, da dieser Evaluationswert deutlich höher ist. 
+
+\subsection{Number of Commits}
+\begin{center}
+    \begin{tabular}[h]{|wc{2cm}|wc{2cm}|wc{2cm}|wc{2cm}|}
+        \cline{3-4}
+        \multicolumn{2}{c|}{} & \multicolumn{2}{c|}{vorhergesagt} \\
+        \cline{3-4}
+        \multicolumn{2}{c|}{} & defekt & bugfrei \\
+        \hline
+        \multirow{2}{*}{tatsächlich} & defekt & 57 & 93\\
+        \cline{2-4}
+        & bugfrei & 48 & 678\\
+        \hline
+        \multicolumn{2}{|c|}{Genauigkeit} & \multicolumn{2}{c|}{0,839}\\
+        \hline
+        \multicolumn{2}{|c|}{Präzision} & \multicolumn{2}{c|}{0,543}\\
+        \hline
+        \multicolumn{2}{|c|}{Recall} & \multicolumn{2}{c|}{0,38}\\
+        \hline
+        \multicolumn{2}{|c|}{F-Score} & \multicolumn{2}{c|}{0,447}\\
+        \hline
+    \end{tabular}
+    \captionof{table}{Klassifizierungsmatrix mit Evaluationswerten für lineare Number of Commits}
+\end{center}
+
+\begin{center}
+    \begin{tabular}[h]{|wc{2cm}|wc{2cm}|wc{2cm}|wc{2cm}|}
+        \cline{3-4}
+        \multicolumn{2}{c|}{} & \multicolumn{2}{c|}{vorhergesagt} \\
+        \cline{3-4}
+        \multicolumn{2}{c|}{} & defekt & bugfrei \\
+        \hline
+        \multirow{2}{*}{tatsächlich} & defekt & 23 & 127\\
+        \cline{2-4}
+        & bugfrei & 7 & 719\\
+        \hline
+        \multicolumn{2}{|c|}{Genauigkeit} & \multicolumn{2}{c|}{0,847}\\
+        \hline
+        \multicolumn{2}{|c|}{Präzision} & \multicolumn{2}{c|}{0,767}\\
+        \hline
+        \multicolumn{2}{|c|}{Recall} & \multicolumn{2}{c|}{0,15}\\
+        \hline
+        \multicolumn{2}{|c|}{F-Score} & \multicolumn{2}{c|}{0,256}\\
+        \hline
+    \end{tabular}
+    \captionof{table}{Klassifizierungsmatrix mit Evaluationswerten für logistische Number of Commits}
+\end{center}
+Die Bewertung der Number of Commits in den Tabellen 4.11 und 4.12 beinhaltet das beste Ergebnis der Gesamtuntersuchung. In der Auswertung der linearen Regression findet man eine hohe Genauigkeit von fast 84 \% und den höchsten F-Score von 0,447. Die logistische Regression erzielt zwar eine höhere Genauigkeit von 84,7 \%, jedoch ist der F-Score nur etwas höher als die Hälfte des linearen und beträgt 0,256.
+Zudem ist zu erkennen, dass in der Matrix in 4.11 deutlich die meisten ernst zu nehmenden Defekt-Klassifizierungen stattfinden, also der TP + FP Wert ein Maximum in den Untersuchungen erreicht.  
+
+\subsection{Number of Committers}
+\begin{center}
+    \begin{tabular}[h]{|wc{2cm}|wc{2cm}|wc{2cm}|wc{2cm}|}
+        \cline{3-4}
+        \multicolumn{2}{c|}{} & \multicolumn{2}{c|}{vorhergesagt} \\
+        \cline{3-4}
+        \multicolumn{2}{c|}{} & defekt & bugfrei \\
+        \hline
+        \multirow{2}{*}{tatsächlich} & defekt & 28 & 122\\
+        \cline{2-4}
+        & bugfrei & 15 & 711\\
+        \hline
+        \multicolumn{2}{|c|}{Genauigkeit} & \multicolumn{2}{c|}{0,844}\\
+        \hline
+        \multicolumn{2}{|c|}{Präzision} & \multicolumn{2}{c|}{0,651}\\
+        \hline
+        \multicolumn{2}{|c|}{Recall} & \multicolumn{2}{c|}{0,187}\\
+        \hline
+        \multicolumn{2}{|c|}{F-Score} & \multicolumn{2}{c|}{0,29}\\
+        \hline
+    \end{tabular}
+    \captionof{table}{Klassifizierungsmatrix mit Evaluationswerten für lineare Number of Committers}
+\end{center}
+
+\begin{center}
+    \begin{tabular}[h]{|wc{2cm}|wc{2cm}|wc{2cm}|wc{2cm}|}
+        \cline{3-4}
+        \multicolumn{2}{c|}{} & \multicolumn{2}{c|}{vorhergesagt} \\
+        \cline{3-4}
+        \multicolumn{2}{c|}{} & defekt & bugfrei \\
+        \hline
+        \multirow{2}{*}{tatsächlich} & defekt & 28 & 122\\
+        \cline{2-4}
+        & bugfrei & 15 & 711\\
+        \hline
+        \multicolumn{2}{|c|}{Genauigkeit} & \multicolumn{2}{c|}{0,844}\\
+        \hline
+        \multicolumn{2}{|c|}{Präzision} & \multicolumn{2}{c|}{0,651}\\
+        \hline
+        \multicolumn{2}{|c|}{Recall} & \multicolumn{2}{c|}{0,187}\\
+        \hline
+        \multicolumn{2}{|c|}{F-Score} & \multicolumn{2}{c|}{0,29}\\
+        \hline
+    \end{tabular}
+    \captionof{table}{Klassifizierungsmatrix mit Evaluationswerten für logistische Number of Committers}
+\end{center}
+Number of Committers erzielt bei beiden Methoden, für den verwendeten Test-Datensatz, dieselben Werte, wie in den Tabellen 4.13 und 4.14 zu sehen ist. Dies liegt daran, dass der Grenzwert ab dem eine Datei als defekt eingestuft wird, y = 0,5, bei beiden Modellen sehr nah aneinander liegt. Zu sehen ist das, wenn man Abbildung 4.9 und 4.10 vergleicht. Da die Metrik ausschließlich mit Ganzzahlen arbeitet, kommt es zu diesem Ergebnis. Es wird eine gute Genauigkeit von 84,4 \% und ein vergleichsweise moderater F-Score von 0,29 erzielt.
+\newpage
+\section{Fazit der Bewertung}
+Wenn man die ermittelten Evaluationswerte betrachtet, fällt auf, dass die Mehrzahl der Modelle in der Genauigkeit sehr ähnlich abschneiden. Aufgrund dieser vergleichbaren Werte, von denen nur die nicht angepasste LOC negativ stark abweicht, gewinnt der F-Score zusätzlich an Bedeutung. Dieser F-Score reicht in den Werten von 0,063 bis 0,447.\\
+Da gilt, je höher der F-Score, desto besser, bedeutet dies, dass das Modell mit dem hohen Wert, namentlich das lineare Regressionsmodell mit der Metrik Number of Commits, als bestes Modell gewertet werden kann.\\
+Dem gegenüber stehen die Modelle, die mit der LOC Metrik arbeiten, da diese entweder sehr schlecht sind oder teils Werte gar nicht erhoben werden können. Aus diesem Grund wird sie auch für weitere Betrachtungen, also für die in Abschnitt 5 folgende Entwicklung eines Modells durch Gewichtung der Ergebnisse bisher untersuchter Modelle, als irrelevant eingestuft und stattdessen die Werte der angepassten LOC verwendet.\\
+Eine Gesamtrangfolge ist der Tabelle 4.15 zu entnehmen.
+Auch gilt, dass das lineare Vorgehen auf der untersuchten Codebase bessere Ergebnisse produziert als das logistische. Diese Aussage lässt sich treffen, da bei zwei Metriken das lineare Regressionsmodell bessere Vorhersagen trifft, bei einem ist es das logistische. Bei der Metrik Number of Committers schneiden beide gleich ab.
+\\
+\begin{center}
+    \begin{tabular}[h]{|wc{2cm}|wc{5cm}|}
+        \hline
+        Rangfolge & Metrik\\
+        \hline
+        1 & Number of Commits\\
+        \hline
+        2 & Angepasstes LOC\\
+        \hline
+        3 & Number of Committers\\
+        \hline
+        4 & Zyklomatische Komplexität\\
+        \hline
+    \end{tabular}
+    \captionof{table}{Rangliste der Metriken}
+\end{center}

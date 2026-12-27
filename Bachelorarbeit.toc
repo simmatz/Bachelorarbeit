@@ -1,0 +1,78 @@
+\babel@toc {ngerman}{}\relax 
+\contentsline {chapter}{\nonumberline Abbildungsverzeichnis}{v}{chapter*.2}%
+\contentsline {chapter}{\nonumberline Tabellenverzeichnis}{vi}{chapter*.3}%
+\contentsline {chapter}{\numberline {1}Einleitung}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Motivation und Zielsetzung}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Aufbau und Gliederung}{1}{section.1.2}%
+\contentsline {chapter}{\numberline {2}Grundlagen der Defect Prediction}{2}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Definition Defect/Bug}{2}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Forschungsstand}{2}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Geschichte der Defect Prediction}{2}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Aktuelle Forschung und Herausforderungen}{3}{subsection.2.2.2}%
+\contentsline {section}{\numberline {2.3}Methoden und Modelle zur Defect Prediction}{4}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Grundsätzliche Vorgehensweise}{4}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Statistische Methoden}{5}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.3}Machine Learning Methoden}{7}{subsection.2.3.3}%
+\contentsline {subsubsection}{\nonumberline Decision Trees}{8}{subsubsection*.5}%
+\contentsline {subsubsection}{\nonumberline Naive Bayes}{9}{subsubsection*.7}%
+\contentsline {section}{\numberline {2.4}Metriken}{10}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Codemetriken}{10}{subsection.2.4.1}%
+\contentsline {subsubsection}{\nonumberline Lines of Code}{10}{subsubsection*.9}%
+\contentsline {subsubsection}{\nonumberline Zyklomatische Komplexität nach McCabe}{10}{subsubsection*.11}%
+\contentsline {subsection}{\numberline {2.4.2}Prozessmetriken}{10}{subsection.2.4.2}%
+\contentsline {subsubsection}{\nonumberline Number of Commits}{10}{subsubsection*.13}%
+\contentsline {subsubsection}{\nonumberline Number of Committers}{10}{subsubsection*.15}%
+\contentsline {section}{\numberline {2.5}Evaluierungsmethoden}{11}{section.2.5}%
+\contentsline {subsubsection}{\nonumberline Genauigkeit}{12}{subsubsection*.17}%
+\contentsline {subsubsection}{\nonumberline Präzision}{12}{subsubsection*.19}%
+\contentsline {subsubsection}{\nonumberline Recall}{12}{subsubsection*.21}%
+\contentsline {subsubsection}{\nonumberline F-Score}{12}{subsubsection*.23}%
+\contentsline {chapter}{\numberline {3}Datenaufbereitung}{13}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Codebase}{13}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Versionierungssoftware}{13}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Bugtrackingsoftware}{13}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Parser}{14}{section.3.4}%
+\contentsline {chapter}{\numberline {4}Bewertung verschiedener Modelle zur Defect Prediction}{16}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Allgemeines Vorgehen}{16}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Lineare Regression}{16}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Logistische Regression}{16}{subsection.4.1.2}%
+\contentsline {section}{\numberline {4.2}Codemetrikbasierende Modelle}{16}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Lines of Code}{16}{subsection.4.2.1}%
+\contentsline {subsubsection}{\nonumberline Lineare Regression}{17}{subsubsection*.25}%
+\contentsline {subsubsection}{\nonumberline Logistische Regression}{18}{subsubsection*.27}%
+\contentsline {subsubsection}{\nonumberline Anpassung der LOC Daten}{18}{subsubsection*.29}%
+\contentsline {subsection}{\numberline {4.2.2}Zyklomatische Komplexität}{20}{subsection.4.2.2}%
+\contentsline {subsubsection}{\nonumberline Lineare Regression}{20}{subsubsection*.31}%
+\contentsline {subsubsection}{\nonumberline Logistische Regression}{21}{subsubsection*.33}%
+\contentsline {section}{\numberline {4.3}Prozessmetrikbasierende Modelle}{22}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Number of Commits}{22}{subsection.4.3.1}%
+\contentsline {subsubsection}{\nonumberline Lineare Regression}{22}{subsubsection*.35}%
+\contentsline {subsubsection}{\nonumberline Logistische Regression}{23}{subsubsection*.37}%
+\contentsline {subsection}{\numberline {4.3.2}Number of Committers}{24}{subsection.4.3.2}%
+\contentsline {subsubsection}{\nonumberline Lineare Regression}{24}{subsubsection*.39}%
+\contentsline {subsubsection}{\nonumberline Logistische Regression}{25}{subsubsection*.41}%
+\contentsline {section}{\numberline {4.4}Bewertung}{26}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}LOC und angepasstes LOC}{26}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Zyklomatische Komplexität}{28}{subsection.4.4.2}%
+\contentsline {subsection}{\numberline {4.4.3}Number of Commits}{29}{subsection.4.4.3}%
+\contentsline {subsection}{\numberline {4.4.4}Number of Committers}{30}{subsection.4.4.4}%
+\contentsline {section}{\numberline {4.5}Fazit der Bewertung}{31}{section.4.5}%
+\contentsline {chapter}{\numberline {5}Entwicklung eines eigenen Defect Prediction Modells}{32}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Gewichtung der Metriken}{32}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Modell}{32}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Validierung des Modells}{33}{section.5.3}%
+\contentsline {chapter}{\numberline {6}Entwicklung eines Tools zur aktiven Prediction im Code}{34}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Spezifikation}{34}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Implementierung und Nutzung}{34}{section.6.2}%
+\contentsline {subsubsection}{\nonumberline Vorbereitende Schritte}{34}{subsubsection*.43}%
+\contentsline {subsubsection}{\nonumberline Nutzung des Tools}{34}{subsubsection*.45}%
+\contentsline {subsubsection}{\nonumberline Implementierung}{34}{subsubsection*.47}%
+\contentsline {chapter}{\numberline {7}Fazit und Ausblick}{35}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Zusammenfassung und Schlussfolgerung}{35}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Reflexion über Methodik}{35}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Ausblick auf weitere Forschung}{35}{section.7.3}%
+\contentsline {chapter}{\nonumberline Anhang: Code Listings}{36}{chapter*.48}%
+\contentsline {subsubsection}{\nonumberline Parser zur Modellbildung}{36}{subsubsection*.50}%
+\contentsline {subsubsection}{\nonumberline Python File zu Analyse- und Testzwecken}{40}{subsubsection*.52}%
+\contentsline {subsubsection}{\nonumberline Python Skript zur Defect Prediction}{47}{subsubsection*.54}%
+\providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

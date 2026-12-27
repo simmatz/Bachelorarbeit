@@ -1,0 +1,51 @@
+\chapter{Entwicklung eines eigenen Defect Prediction Modells}
+\section{Gewichtung der Metriken}
+Um ein neues Modell zu generieren, wird hier der Ansatz gewählt, vorhandenen Ergebnissen eine bestimmte Gewichtung zu geben, die aus den bisherigen Ergebnissen resultiert.\\
+Hierfür wird für die vier untersuchten Metriken:
+\begin{itemize}
+    \item [-]angepasstes LOC
+    \item [-]Zyklomatische Komplexität
+    \item [-]Number of Commits
+    \item [-]Number of Committers
+\end{itemize} 
+das Ergebnis des jeweils besser abschneidenden Regressionsmodells verwendet, mit einem Gewichtungsfaktor versehen und dann verrechnet.
+\section{Modell}
+Für die Bewertung relevant ist die jeweils besser abschneidende Regressions-Methode:
+\begin{itemize}
+    \item [-] für das angepasste LOC ist das die lineare
+    \item [-] für die Zyklomatische Komplexität die logistische
+    \item [-] für die Number of Commits die lineare
+    \item [-] für die Number of Committers ist die Auswahl nicht von Bedeutung, da dieselben Ergebnisse erzielt wurden. Es wurde sich für die lineare Variante entschieden. 
+\end{itemize}
+Nach manuellem Ausprobieren, welche Gewichtung die besten Ergebnisse produziert, wurde festgestellt, dass sowohl die Genauigkeit als auch der F-Score am höchsten und damit besten ist, wenn man die Number of Committers mit 0 gewichtet und somit aus der Gleichung herauslässt.\\
+Die endgültige Gewichtung der Einzelergebnisse ergibt die Formel
+\[0,89 \cdot Number of Commits+0,1 \cdot angepasstes LOC+ 0,01 \cdot Zyklomatische Komplexit\ddot{a}t\] 
+
+
+\newpage
+\section{Validierung des Modells}
+Die Validierung des Modells erfolgt wie bereits im Abschnitt 4.4 mithilfe der Klassifizierungsmatrix und den dazugehörigen Werten der Genauigkeit, der Präzision, dem Recall und dem F-Score.
+\begin{center}
+    \begin{tabular}[h]{|wc{2cm}|wc{2cm}|wc{2cm}|wc{2cm}|}
+        \cline{3-4}
+        \multicolumn{2}{c|}{} & \multicolumn{2}{c|}{vorhergesagt} \\
+        \cline{3-4}
+        \multicolumn{2}{c|}{} & defekt & bugfrei \\
+        \hline
+        \multirow{2}{*}{tatsächlich} & defekt & 52 & 98\\
+        \cline{2-4}
+        & bugfrei & 18 & 708\\
+        \hline
+        \multicolumn{2}{|c|}{Genauigkeit} & \multicolumn{2}{c|}{0,868}\\
+        \hline
+        \multicolumn{2}{|c|}{Präzision} & \multicolumn{2}{c|}{0,743}\\
+        \hline
+        \multicolumn{2}{|c|}{Recall} & \multicolumn{2}{c|}{0,347}\\
+        \hline
+        \multicolumn{2}{|c|}{F-Score} & \multicolumn{2}{c|}{0,473}\\
+        \hline
+    \end{tabular}
+    \captionof{table}{Klassifizierungsmatrix mit Evaluationswerten für logistische Number of Committers.}
+\end{center} 
+Das entstandene Modell kommt auf eine höhere Genauigkeit als das beste Einzelmodell, welche mit 86,8\%-iger Wahrscheinlichkeit das richtige Ergebnis vorhersagt und erzielt für den F-Score einen neuen Höchstwert von 0,473. Diese Werte sind in der Tabelle 5.1 dargestellt.\\
+Dieses Ergebnis lässt darauf schließen, dass eine Kombination und anschließende Gewichtung von Einzelergebnissen zu einem besseren Vorhersagemodell führen kann. Diese Verbesserung ist in diesem Fall nur minimal, kann aber bei anderen Codebases besser oder schlechter ausfallen.  

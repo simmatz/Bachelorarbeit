@@ -1,0 +1,26 @@
+\babel@toc {ngerman}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Vorgehensweise der Defect Prediction}}{4}{figure.2.1}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Verlauf der linearen Regressionsfunktion mit der Wahrscheinlichkeit als Zielvariable auf der y-Achse und der Einflussvariablen auf der x-Achse}}{6}{figure.2.2}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces Verlauf der Regressionsfunktion mit Wahrscheinlichkeit auf der y-Achse und einzufügendem Wert auf der x-Achse}}{7}{figure.2.3}%
+\contentsline {figure}{\numberline {2.4}{\ignorespaces Klassifizierungsmatrix bei der die Zeilen den vorhergesagten Werten der Klassifizierung und die Spalten den tatsächlichen Werten entsprechen.}}{11}{figure.2.4}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Verallgemeinerte Ausgabe des \texttt {svn log} Befehls pro Revision}}{14}{figure.3.1}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Verallgemeinerte Ausgabe des \texttt {lizard} Befehls pro}}{15}{figure.3.2}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Datenverteilung und Regressionsfunktion (grün) für die lineare Regression mit der Metrik LOC}}{17}{figure.4.1}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Datenverteilung und Regressionsfunktion (lila) für die logistische Regression mit der Metrik LOC}}{18}{figure.4.2}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Datenverteilung und Regressionsfunktion (rot) für die lineare Regression mit der angepassten LOC}}{19}{figure.4.3}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Datenverteilung und Regressionsfunktion (rot) für die logistische Regression mit der angepassten LOC}}{19}{figure.4.4}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Datenverteilung und Regressionsfunktion (grün) für die lineare Regression mit der Zyklomatischen Komplexität}}{20}{figure.4.5}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Datenverteilung und Regressionsfunktion (blau) für die logistische Regression mit der Zyklomatischen Komplexität}}{21}{figure.4.6}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Datenverteilung und Regressionsfunktion (lila) für die lineare Regression mit der Number of Commits}}{22}{figure.4.7}%
+\contentsline {figure}{\numberline {4.8}{\ignorespaces Datenverteilung und Regressionsfunktion (lila) für die logistische Regression mit der Number of Commits}}{23}{figure.4.8}%
+\contentsline {figure}{\numberline {4.9}{\ignorespaces Datenverteilung und Regressionsfunktion (grün) für die lineare Regression mit der Number of Committers}}{24}{figure.4.9}%
+\contentsline {figure}{\numberline {4.10}{\ignorespaces Datenverteilung und Regressionsfunktion (blau) für die logistische Regression mit der Number of Committers}}{25}{figure.4.10}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

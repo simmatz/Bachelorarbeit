@@ -1,0 +1,187 @@
+\chapter{Grundlagen der Defect Prediction}
+
+\section{Definition Defect/Bug}
+Der Begriff \glqq Defect\grqq  ist Englisch für Fehler oder Defekt und beschreibt einen Zustand der Abnormität, der Qualität, Funktion oder Nutzen einer Sache beeinträchtigt \cite{Merriam-Webster.2024}.
+Ein Defect oder auch Bug tritt im Bereich der Software-Entwicklung dann auf, wenn ein Stück Programmcode ein unvorhergesehenes Verhalten aufgrund eines Fehlers aufweist.\\
+Die Herkunft des Begriffs geht zurück auf den ersten Bug, der im Zusammenhang mit Computern aufgetreten ist. Dieser wurde 1947 von Ingenieuren, darunter Grace Hopper, dokumentiert, dabei handelte es sich um eine Motte, die während Arbeiten am Mark 2 Computer in eines der Relais flog und so einen Defekt verursachte. Hopper kommentierte dies in ihrem Logbuch mit "first actual case of bug being found"\cite{Harvard.1947}.  
+
+\section{Forschungsstand}
+Die Defect Prediction ist, aufgrund der Auswirkungen, die ein Defekt oder Bug auf das Gesamtsystem und damit zusammenhängende Teile und Apparate haben kann, ein sehr breites und gut erforschtes Fachgebiet. Sie gilt als ein Teilgebiet der Software-Qualitäts-Sicherung und gewann parallel zum wachsenden Interesse der Menschheit an Computern und Software immer weiter an Relevanz.
+
+\subsection{Geschichte der Defect Prediction}
+Seit der ersten Untersuchung zum Thema Fehlervorhersage von Akiyama 1971 \cite{Akiyama.1971} wurde in dem Feld viel geforscht und es gab einige, den Wissensstand auf neue Ebenen hebende, Entwicklungen. Diese sind beispielsweise die Einführung der Metriken von McCabe \cite{McCabe.1976} und Halstead \cite{Halstead.1977} Mitte der 1970er Jahre. 1994 vergrößerten Chidamber und Kemerer den Katalog der nutzbaren Metriken um die objektorientierten (OO) Metriken, was dazu führte, dass nun OO-Code analysiert und basierend darauf Vorhersagen zu Defekten getroffen werden konnte.\\
+Eine der größten Herausforderungen zu dieser Zeit, welche durch das wachsende Interesse am Thema aufkamen, war der Zugang zu auswertbarem Code und Datensätzen \cite{KameiShihab.2016}. Dieser fehlende Zugang impliziert auch eine mangelnde Varianz der Datensätze. Eine Lösung hierfür ergab sich durch die Arbeit der Open-Source-Software Initiative, die 1998 gegründet wurde und durch das PROMISE Repository, welches seit 2004 ein Ort ist, um Forschungsdaten langfristig aufzubewahren. Im PROMISE Repository befinden sich unter anderem auch Daten der NASA \cite{KameiShihab.2016}. \\
+In den späten 1990er und frühen 2000er Jahren stieg die Anzahl an Forschungsarbeiten im Bereich Software Qualität und Defect Prediction enorm, was auch zu weiteren Erfolgen führte. So entwickelte Sherer Modelle mithilfe neuraler Netzwerke und Methoden wie Naive Bayes, bayesschen Netzwerken oder Multilayer Perzeptronen \cite{Sherer.1995}.
+Durch wachsende Popularität von Versionsverwaltungs-Software und der damit einhergehenden Einführung von Prozessmetriken veränderte sich die Granularität der Forschung von Filelevel oder Subsystemlevel auf die Change-Ebene. Durch Mockus und Votta wurde so das erste Modell der Just-in-Time Defect Prediction erstellt, welches pro Change am Code Vorhersagen trifft und damit wesentlich früher im Entwicklungsprozess einen Einfluss erhält \cite{MockusVotta.2000}.   
+Um dem Umstand von zu wenig historischen Daten innerhalb eines Projektes entgegenzutreten, führten Zimmermann, Nagapan und einige weitere Wissenschaftler eine der ersten Studien zur projektübergreifenden Defect Prediction durch \cite{Zimmermann.2009}. Die Idee dahinter ist, in ebendiesen Projekten mit, aufgrund von sehr frühem Entwicklungsstand o.ä., kaum historischen Daten Vorhersagen treffen zu können. Um dies zu erreichen, wird das Prediction Modell mit Daten aus anderen Projekten trainiert. Ein Problem bei dieser Methode ist jedoch erneut die geringe Zugänglichkeit zu verschiedenen und vor allem industriellen Daten.\\  
+In aktueller Literatur findet vermehrt der Ansatz des Machine Learnings Anklang, da dieser in einigen Punkten effizienter als die herkömmlichen statistischen Ansätze ist. Zudem ist das Feld in Kombination mit Machine Learning wenig erforscht und bietet viele Möglichkeiten die Forschungslandschaft zu erweitern.
+
+
+\subsection{Aktuelle Forschung und Herausforderungen}
+Die Forschungsarbeit der letzten Jahre lässt sich generell in fünf Überthemen gliedern \cite{Wahono.2015}.
+\begin{itemize}
+    \item[-] Abschätzung: Hierbei wird im Sourcecode mithilfe von Qualitäts- und Prozessdaten abgeschätzt, wie viele Bugs noch vorhanden sind.
+    \item[-] Assoziation: In der Assoziation werden Algorithmen benutzt, um Verbindungen zwischen Bugs aufzudecken, Software Reviews zu evaluieren und den Entwicklungsprozess, durch Analyse von Fehlerzusammenhängen, zu verbessern.
+    \item[-] Klassifizierung: Die Klassifizierung ist der meist erforschte Bereich und beschäftigt sich mit der Einteilung eines Datensatzes in defekte und fehlerfreie Teile. Dies geschieht durch Anwendung von Modellen und Metriken.
+    \item[-] Clustering: Clustering nutzt Algorithmen überwiegend aus dem Machine Learning, um Defect Cluster zu identifizieren. 
+    \item[-] Datensatzanalyse: Der Bereich beschäftigt sich, wie der Name implizieren lässt, mit der Analyse von bestehenden Datensätzen und mit der Aufbereitung dieser.
+\end{itemize}
+Die steigende Nutzung von Machine Learning Ansätzen im Zusammenhang mit Defect Prediction führt zu einer Vielzahl an Methoden, welche in 2.3 näher behandelt werden.\\
+Nach Untersuchung mehrerer Literaturreviews \cite{Catal.2009,KameiShihab.2016,Li.2018,Nam.2014,Taskeen.2023,Wahono.2015}, um einen weiteren Blick auf das Thema zu erhalten, stellen sich einige Trends und Probleme heraus, die Forscher nach wie vor beschäftigen. Trotz des vorher erwähnten PROMISE Repositorys herrscht literaturübergreifend das Problem der Zugänglichkeit vor. Das ist dem Umstand geschuldet, dass industrielle Daten, ob Code oder Defect Prediction Daten, im Rahmen der Geheimhaltung unter Verschluss gehalten werden. 
+Dieses Fehlen der Daten ist auch ein Problem für den nächsten großen Forschungstrend, die projektübergreifende Defect Prediction, da diese nicht ausreichend Varianz in den Trainingsdaten hat, um für verschiedene Projekte präzise Vorhersagen treffen zu können. Erschwerend kommt hinzu, dass man noch keinen generalisierten Weg gefunden hat Bugs vorherzusagen, da jede Codebase ihre Eigenheiten hat und verschiedene Modelle unterschiedlich gute Ergebnisse liefern.
+Eine weitere Herausforderung in Bezug auf die Input-Daten in die Modelle ist das Preprocessing, da gerade Machine Learning Methoden große Schwierigkeiten mit Dingen wie Noise oder Klassenimbalance haben können. Noise ist in diesem Zusammenhang ein unsauberer Datenüberfluss. Klassenimbalance beschreibt den Zustand, dass es mehr bugfreie als defekte Teile der Software gibt und die Genauigkeit mancher Modelle darunter leidet. 
+Noch ein Faktor ist die Anpassung der Granularität der Metriken. Wurden vor den frühen 2000ern überwiegend Metriken für die Vorhersage auf Subsystem- und Dateilevel verwendet, so geht man heutzutage vermehrt den Linelevel beziehungsweise Changelevel Metriken nach. Daraus resultierte auch die Just in Time Defect Prediction, welche dem Entwickler ein fast direktes Feedback über einen Commit oder Change geben kann. In Kombination mit der projektübergreifenden Defect Prediction kann dies im Entstehen der Software bereits Bugs vorgreifen und als \glqq Frühwarnsystem\grqq dienen. 
+Zusätzliche Forschungsbereiche sind die Entwicklung von Metriken zur Evaluation, um verschiedene Modelle in ihrer Aussagekraft und Performanz zu vergleichen, und die Reproduzierbarkeit der einzelnen Studien.  
+
+\section{Methoden und Modelle zur Defect Prediction}
+Im Laufe der Zeit haben sich einige verschiedene Methoden zur Defect Prediction etabliert. Aufgrund ihrer Vielzahl werden nachfolgend lediglich die populärsten der letzten Jahre behandelt. Sie lassen sich grundsätzlich in zwei Überkategorien einteilen. 
+
+\subsection{Grundsätzliche Vorgehensweise}
+
+Die grundlegende Vorgehensweise bei der Software Defect Prediction beinhaltet, wie in Abbildung 2.1 dargestellt, die Verwendung verschiedenster Input Daten. Dieser Input kann Daten und Metriken aus diversen Bereichen wie Produktmetriken, Prozessmetriken oder ähnlichem beinhalten. Die Nutzung von produktbasierten Informationen impliziert das Vorhandensein des Sourcecodes, da die Informationen direkt daraus exportiert werden können.\\
+Folgend werden die Daten in einen Trainings- und Test-Datensatz aufgeteilt. Auf dem Trainings-Datensatz wird ein Modell entwickelt und trainiert. Im Nachgang wird das gleiche Modell auf dem Test-Datensatz ausgeführt und die Ergebnisse mit Informationen aus der Bugtrackingsoftware validiert, um Aussagen über die Güte des Modells treffen zu können. \cite{Li.2018}.\\
+\\
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{DefPredAblauf.png}
+    \captionof{figure}{Vorgehensweise der Defect Prediction}
+\end{figure}
+\\ 
+
+\subsection{Statistische Methoden}
+Die traditionelle Herangehensweise sind statistische Methoden wie beispielsweise die Arten der Regression. Regression beschreibt im Allgemeinen die Beziehung zwischen abhängigen und unabhängigen Variablen \cite{Kahl.2023} und geht zurück auf den lateinischen Begriff \(regressio\), was Rückkehr bedeutet \cite{WolfBest.2010}. Die einfachste und am häufigsten verwendete Methode ist hier die lineare Regression.\\
+Hierfür wird die Datenmenge in einem Streudiagramm visualisiert. Auf den Achsen entspricht x der sogenannten Einflussvariablen und y der Zielvariablen, also der Variablen, die durch das Verändern von x beeinflusst wird \cite{Frost.2017}.
+Nun werden die Punktepaare (x, y) eingetragen und anhand der Form der Punktewolke entschieden, welche Art der Regression verwendet wird, beziehungsweise, ob eine positive oder negative Regression vorliegt \cite{Kahl.2023}. 
+Hat man das Streudiagramm analysiert, folgt die Suche nach der am besten passenden Regressionsfunktion. Diese kann verschiedener Art sein, je nachdem wie die Daten im Diagramm verteilt sind. So ist es beispielsweise möglich, dass sie auch exponentieller oder logarithmischer Art sein kann.
+Lineare Regressionsfunktionen folgen der Form:
+\[ y=\beta_1+\beta_2x+\epsilon \]
+Wobei \(\epsilon\) den allgemeinen Fehler der Funktion darstellt. Als Fehler bezeichnet man hierbei die Abweichung der Schätzung vom tatsächlichen Wert.
+Verrechnet man diesen Fehler, so erhält man die allgemeine Formel der linearen Regressionsfunktion: 
+\[ \hat{y} = \beta_1+\beta_2x \]
+\(\beta_1\) und \(\beta_2\) entsprechen hier den sogenannten Regressionskoeffizienten. Genauer ist \(\beta_2\) der Steigungskoeffizient, der der Regressionsgerade ihre Steigung gibt und \(\beta_1\) gibt den y- Achsenabschnitt an \cite{WolfBest.2010}. Das Dach über \(y\), \(\hat{y}\), bedeutet eine Abschätzung, also werden die Werte etwa nicht genau bestimmt, sondern nur abgeschätzt.\\
+Die exakteste Variante, um die Regressionskoeffizienten zu bestimmen, ist die der kleinsten Quadrate. Dabei soll nicht die Summe der Fehler, sondern die Summe der Quadrate der Fehler möglichst klein sein. \cite{WolfBest.2010} Hat man mehrere Regressionskoeffizienten, also wird ein Wert anhand mehrerer Referenzwerte vorhergesagt, so erhält die Regressionsfunktion mit n Koeffizienten die Form:
+\[\hat{y}=\beta_1+\beta_2x_1+\beta_3x_2+...+\beta_{n}x_{n-1}\]
+Wie in Abbildung 2.2 zu sehen ist, steigt sie linear an und verläuft grenzenlos im Bereich von -$\infty$ bis +$\infty$.\\ \\
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.5\textwidth]{LinReg.png}
+    \captionof{figure}{Verlauf der linearen Regressionsfunktion mit der Wahrscheinlichkeit als Zielvariable auf der y-Achse und der Einflussvariablen auf der x-Achse}
+\end{figure}
+Weitere wichtige Referenzwerte für die Regression sind das arithmetische Mittel, der Median und die Standardabweichung. Letzterer beschreibt die Streuung der Daten um den Mittelwert \cite{Frost.2017}.\\
+\newpage \noindent
+Im Bereich der Klassifizierung in der Defect Prediction, welcher in der Literatur der meistgewählte Ansatz ist, wird das Verfahren der logistischen Regression sehr viel benutzt, da diese Regressionsvariante mit dichotomen bzw. binären Daten umgehen \cite{LaValley.2008} und Eintrittswahrscheinlichkeiten zwischen 0 und 1 angeben kann. Eine Voraussetzung für das Nutzen dieser Regressionsart ist eine Stichprobengröße über 50 \cite{Urban.1993}. 
+Diese Überführung vom Wertebereich -$\infty$ bis +$\infty$ geschieht mithilfe der Umwandlung der Wahrscheinlichkeiten in \(Odds\) und \(Logits\):
+\[Odds = \frac{P}{1-P}\]
+\[Logit = ln O = ln\left(\frac{P}{1-P}\right)\]
+Das P in der Definition der Odds steht hierbei für die Auftrittswahrscheinlichkeit des Ereignisses. Also beschreiben die Odds das Verhältnis zwischen der Auftrittswahrscheinlichkeit und der Gegenwahrscheinlichkeit des Ereignisses \cite{WolfBest.2010}. Die Odds eliminieren die obere Grenze des Wertebereichs und der Logit die untere \cite{BackhausErichson.2000}.\\
+Will man nun die logistische Regressionsfunktion erhalten, so geschieht das mithilfe einer sogenannten Linkfunktion. In diesem Fall ist das der Logit-Linker, der beim Logit-Modell auf der linken Seite der Gleichung steht.
+Durch ihn wird eine lineare Beziehung zwischen dem Erwartungswert der Variablen und der systematischen Komponente der Regression hergestellt \cite{BackhausErichson.2000}. Formt man also das Logit-Modell richtig um, so erhält man die logistische Regressionsfunktion \cite{DiazBone_2003}:
+\[(Logit-Modell)\hspace{1cm}ln\left(\frac{P}{P-1} \right)=\beta_1+\beta_2x\]
+\[=> P = \frac{1}{1+e^{-(\beta_1+\beta_2x)}}\hspace{1cm}(lineare\:Regressionsfunktion)\]
+Analog zum linearen System ist es auch bei der logistischen Regression möglich ein multiples Modell zu erstellen, welches abhängig von mehreren abhängigen Variablen ist. Die Veränderung geschieht analog zum linearen Modell durch Umwandlung der Koeffizienten-Form in eine Linearkombination der Form \(\beta_1+\beta_2x_1+\beta_3x_2+...+\beta_nx_{n-1}\) \cite{Bender.2007}.\\
+Die Schätzung der Regressionskoeffizienten erfolgt, statt mit der Methode der kleinsten Quadrate, mit dem Maximum-Likelihood-Verfahren. Dieses Verfahren ist ein iterativer Prozess, bei dem die Likelihood Funktion
+\[L=\prod_{Y=1}P\cdot \prod_{Y=0}(1-P)\]
+maximiert werden soll. Man setzt also iterativ Werte ein und überprüft für welchen dieser Werte L maximal wird. Die Koeffizienten, für die das zutrifft, werden dann in die Gleichung eingesetzt und man erhält eine anwendbare Regressionsfunktion \cite{DiazBone_2003}.\\
+Die Funktion verläuft S-förmig und tendiert in ihren Randbereichen zu den Grenzwerten 0 oder 1.\\
+\\
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{LogReg.png}
+    \captionof{figure}{Verlauf der Regressionsfunktion mit Wahrscheinlichkeit auf der y-Achse und einzufügendem Wert auf der x-Achse}
+\end{figure}
+\\
+Die Koeffizienten in der logistischen Regression haben eine andere Art von Einfluss auf die Gestalt der Funktion. So bestimmt \(\beta_1\) die Lage des Wendepunktes, bezogen auf seinen x-Wert, der logistischen Kurve und die restlichen Regressionskoeffizienten beeinflussen die Steigung in ihrer Steile. \\
+
+
+\subsection{Machine Learning Methoden}
+Da der Bereich des Machine Learnings im weiteren Verlauf dieser Arbeit nicht behandelt wird, wird er nachfolgend lediglich der Vollständigkeit wegen kurz und sehr schemenhaft aufgegriffen. Hier wird sich auf die nach Wahono et al. \cite{Wahono.2015} am häufigsten verwendeten Klassifizierungsalgorithmen bezogen, nämlich Decision Trees und Naive Bayes.\\
+Allgemein ist das maschinelle Lernen als Teilbereich der Künstlichen Intelligenz bekannt. Es handelt sich hierbei um einen algorithmischen Prozess, der durch iterative Ausführung trainiert wird und so mit gewisser Qualität Vorhersagen über Datenpakete treffen kann. Dieser Lernprozess kann sowohl überwacht als auch unüberwacht stattfinden. Die Überwachung bezieht sich hier auf das Zugrundelegen verschiedener Regeln, die beim Lernen eingehalten werden müssen oder nicht. So kann ein sehr aufwändiger Teil der statistischen Untersuchung automatisiert werden \cite{Schneider.2023}.\\
+Zur Verbesserung der Güte der Modelle gibt es mehrere Techniken des Preprocessings, also der Aufbereitung von Daten vor deren Verwendung. Es wird angewandt, um Effekte wie Noise, irrelevante oder fehlende Daten durch Transformation, Normierung oder weitere Ansätze zu beseitigen. In der Pipeline findet das Preprocessing, wie der Name impliziert, vor der Modellentwicklung und dem Trainingsprozess statt \cite{Famili.1997}. Bei beiden nachfolgenden Modellen handelt es sich um überwachte Varianten. 
+\subsubsection{Decision Trees}
+Bei Decision Trees oder Entscheidungsbäumen handelt es sich um einen Algorithmus, der Objekten durch mehrere Entscheidungsfindungen eine eindeutige Klasse zuordnet.\\
+In den Blättern des Baumes stehen die Ergebnisse, die zurückgegeben werden, wenn der Pfad des Baumes auf dem jeweiligen Blatt endet \cite{Beierle.2019}. Die Knoten des Baumes beinhalten die zu überprüfenden Feature-Werte und die vom Knoten abgehenden Äste repräsentieren, die möglichen Ergebnisse der Interpretation des Knotens \cite{Ghotra.2015}.\\
+Das Ziel eines Entscheidungsbaumes ist es große Datenmengen anhand von eindeutigen Klassifizierern, also den Knoten, zu klassifizieren. Er ist aufgrund seiner vergleichsweise leicht zu implementierenden Konstruktion viel in der Literatur vertreten \cite{Charbuty.2021}.\\
+Ein Decision Tree Algorithmus ist beispielsweise der C4.5. Er ist ein Lern-Algorithmus, der genutzt wird, um ein Modell zu trainieren. C4.5 basiert auf einer divide and conquer Strategie, bei der jedem Knoten ein gewisses Gewicht zugeteilt wird, um das lokal beste Ergebnis zu erzielen \cite{Ruggieri.2002}.\\
+Der Ablauf des Algorithmus wird im Folgenden auf Basis von Marlina et al. \cite{Marlina.2016} beschrieben:\\
+\\
+(1) Zu Beginn wird der Wurzelknoten definiert. Dieser beinhaltet den gesamten Datensatz.\\ \\
+(2) Wenn alle Daten dieselbe Klasse haben, wird der Knoten zum Blattknoten.\\ \\
+(3) Wenn die Daten nicht alle dieselbe Klasse haben, wird der Restdatensatz so aufgeteilt, dass die Verteilung optimal ist. Optimal heißt in diesem Fall, dass die Attribute den maximalen Einfluss auf den Datensatz haben. Über diese Attribute wird anschließend vom Algorithmus entschieden.\\ \\
+(4) Die Zweige, die vom Knoten abgehen, repräsentieren die Werte, die das Attribut im Knoten annehmen kann.\\ \\
+(5) Diese vier Schritte werden rekursiv für alle Samples des Datensatzes ausgeführt, sodass für jedes ein Entscheidungsbaum entsteht.\\ \\
+(6) Es gibt drei Kriterien für den Rekursionsabbruch:\\
+\hspace*{1cm} (a) Alle dem Knoten gegebenen Samples, haben dieselbe Klasse.\\
+\hspace*{1cm} (b) Es sind keine weiteren Attribute zur Aufteilung vorhanden.\\
+\hspace*{1cm} (c) Wenn kein Sample das Attribut des Knotens erfüllt, wird ein Blatt erstellt, das \hspace*{1.7cm} der größten übrigen Klasse entspricht.\\
+
+\subsubsection{Naive Bayes}
+Der Naive-Bayes-Klassifizierer ist ein probabilistischer Algorithmus, der einen Datensatz durch die Summe der Häufigkeit und Kombination von Daten aus dem Datensatz klassifiziert \cite{Ahmad.2019}. \\
+Er ist Mitglied der bayesschen Algorithmen-Familie, die auf der Annahme basiert, dass die Präsenz oder Absenz eines Attributs in einem Datensatz nicht die Präsenz oder Absenz eines anderen Attributs beeinflusst \cite{Hammouri.2018}.
+Er gilt als sehr effizient, genau in seinen Vorhersagen und Aussagen, ist zudem effektiv und robust und behält trotzdem eine gewisse Einfachheit. Daher gilt er laut Wickramasinghe et al. \cite{Wickramasinghe.2021} und Hammouri et al. \cite{Hammouri.2018} als einer der Top-Performer im Bereich Data-Mining und Datenanalyse. 
+Des Weiteren ist er leicht zu konstruieren und basiert auf dem Prinzip der stochastischen Unabhängigkeit \cite{Zhang.2004}.\\
+Der Klassifizierer verfolgt den Ansatz den wahrscheinlichsten Wert v mit gegebenen Attributen zuzuweisen.
+\[v = argmax P(C|a_1,a_2,...,a_n)\]
+Wobei hier die maximale Wahrscheinlichkeit dafür errechnet wird, dass gegebenes Sample mit den Attributen \(a_1,...,a_n\) der Klasse C angehört \cite{Huang.2011}.\\ 
+Nach Anwendung des Satzes von Bayes
+\[ P(A|B)=\frac{P(B|A)\cdot P(A)}{P(B)}\]
+und kleinerer Umformungen erhält man dann eine einfache Form des Naive Bayes:
+\[ v = argmax P(a_1,...,a_n|C)P(C)\]
+Beachtet man jetzt noch die vereinfachte Annahme, dass die Verbindung der Attributwerte \(a_1,...,a_n\) das Produkt derer Wahrscheinlichkeiten ist, so erhält man den vollständigen Naive Bayes Klassifizierer \cite{Huang.2011}:
+\[v_{NB} = argmax P(C) \prod_{i = 1} P(a_i|C)\]
+
+\newpage
+\section{Metriken}
+Generell ist eine Metrik definiert als eine \glqq Funktion, die eine Softwareeinheit auf einen Zahlenwert abbildet\grqq \cite{Broy.2013}. Dieser Wert ist dann \glqq interpretierbar als der Erfüllungsgrad einer Qualitätseigenschaft der Softwareeinheit\grqq \cite{Broy.2013}. Sie steht also für eine Eigenschaft, die in diesem Fall Software innehat, und sorgt dafür, dass man sie mit anderen vergleichen kann.
+Wie in 2.2.1 bereits erwähnt, existiert eine Vielzahl solcher Abbildungsfunktionen. Folgend werden aufgrund ihrer Relevanz für die Arbeit einige kategorisiert und erläutert. Auf Andere wie beispielsweise die objektorientierten Metriken wird unter anderem aufgrund der in 3.1 beschriebenen Eigenschaften der Codebase nicht weiter eingegangen.
+\subsection{Codemetriken}
+Bei Codemetriken oder auch Produktmetriken handelt es sich um Kennzahlen, die direkt mit dem Sourcecode selbst zu tun haben, beziehungsweise direkt aus diesem ableitbar sind. Sie beschreiben Eigenschaften wie Größe, Komplexität oder Struktur des Codes. 
+\subsubsection{Lines of Code}
+Lines of Code (LOC) beschreibt die Gesamtanzahl an vorhandenen Codezeilen. Das bedeutet, dass sie sowohl Code als auch Leerzeilen und Kommentarzeilen beinhaltet. Sie trifft somit eine Aussage über die Größe des Codes und kann durch einfaches Zählen der Zeilen erhoben werden. 
+\subsubsection{Zyklomatische Komplexität nach McCabe}
+Die Zyklomatische Komplexität misst die Anzahl individueller Pfade durch den Code. Hierfür nutzt man den Kontrollflussgrafen des Programms. Die Pfade haben die Eigenschaft, dass sie linear unabhängig voneinander sind \cite{McCabe.1976}. Je niedriger die Komplexität des Codes ausfällt, desto leichter ist er zu verstehen. Ein einfacher Ablaufplan ohne Verzweigungen besitzt die Zyklomatische Komplexität 1.  
+\subsection{Prozessmetriken}
+Prozessmetriken entstehen während des Entwicklungsprozesses und sind aus der Change- beziehungsweise Bug-Historie zu entnehmen. 
+\subsubsection{Number of Commits}
+Die Number of Commits steht für die Anzahl an Codeveränderungen, die auf einer Datei ausgeführt wurde. Es gilt die Annahme, dass die Wahrscheinlichkeit eines Defekts in einer Datei proportional zur Anzahl an Änderungen an dieser ist. \cite{Graves.2000}.
+\subsubsection{Number of Committers}
+Number of Committers steht für die Anzahl der zum Code beitragenden Entwickler. Auch hier wird angenommen, dass die Wahrscheinlichkeit mit zunehmender Anzahl Beitragender zunimmt \cite{Graves.2000}.
+
+
+\section{Evaluierungsmethoden}
+Um die Aussagekraft und Genauigkeit verschiedener Modelle vergleichen zu können, gibt es bei Klassifizierungsproblemen gängige Visualisierungsarten und Kennzahlen. Ebendiese Klassifizierungsprobleme setzen voraus, dass man einen sogenannten Cutoff-Wert definiert, der die Grenze der Klassifizierung angibt \cite{Arisholm.2010}. In dieser Arbeit wurde der Wert auf 0,5 festgelegt, um zwischen bugfreien und defekten Dateien zu unterscheiden.\\
+Die Klassifizierungsmatrix, wie in Abbildung 2.4 dargestellt, dient zur Veranschaulichung der Ergebnisse durch Gegenüberstellung von vorhergesagten und tatsächlichen Werten.
+Man kann durch sie schnell und übersichtlich die nachfolgenden Werte ablesen.\\
+\begin{itemize}
+    \item [-] \textbf{False positive} (FP): Die Anzahl an nicht verbuggten Dateien, die als verbuggt und somit falsch klassifiziert wurden.
+    \item [-] \textbf{False negative} (FN): Die Menge der bugfreien Dateien, die fälschlicherweise als verbuggt eingeordnet wurden.
+    \item [-] \textbf{True positive} (TP): Dateien, die richtigerweise als defekt klassifiziert wurden.
+    \item [-] \textbf{True negative} (TN): Diejenigen Dateien, die richtig als bugfrei eingeordnet wurden.
+\end{itemize} 
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{Klassifizierungsmatrix.png}
+    \captionof{figure}{Klassifizierungsmatrix bei der die Zeilen den vorhergesagten Werten der Klassifizierung und die Spalten den tatsächlichen Werten entsprechen.}
+\end{figure}
+\noindent
+Des Weiteren vereinfacht sie die Berechnung der weiteren Evaluations-Kennzahlen, die Aussagen über Modell-Güte und Präzision der Klassifizierung treffen.
+
+\subsubsection{Genauigkeit}
+Die Genauigkeit beschreibt die Rate an richtig klassifizierten Einheiten bezogen auf die Gesamtzahl an Einheiten \cite{Johannessen.2008}.
+\[Genauigkeit=\frac{TP+TN}{(TP+FP+TN+FN)}\]
+
+\subsubsection{Präzision}
+Präzision ist der Wert, der die Rate der korrekt als verbuggt klassifizierten Elemente gegen die Basis der insgesamt als verbuggt eingeordneten Elemente darstellt \cite{Koru.2005}.
+\[Pr\ddot{a}zision=\frac{TP}{(TP+FP)}\] 
+
+
+\subsubsection{Recall}
+Der Recall beschreibt die Rate der richtig als defekt eingeordneten Dateien in Bezug auf die gesamt derart eingestuften Dateien \cite{Johannessen.2008}.
+
+
+\[Recall=\frac{TP}{(TP+FN)}\]
+
+
+\subsubsection{F-Score}
+Mit dem F-Score setzt man Präzision und Recall in einen Zusammenhang, indem man ihr harmonisches Mittel berechnet. Da Recall und Präzision im Wertebereich 0 bis 1 zu finden sind, wobei gilt je höher, desto besser, geht hier der Optimalwert ebenfalls gegen 1 \cite{Koru.2005}.
+\[F-Score= \frac{(2 \cdot Pr\ddot{a}zision \cdot Recall)}{(Recall+Pr\ddot{a}zision)}\]

@@ -1,0 +1,55 @@
+\chapter{Datenaufbereitung}
+Die Datenaufbereitung beinhaltet den ersten Schritt des in Abbildung 2.1 gezeigten Vorgehens. Es werden aus den Datenquellen die Metriken mithilfe eines Parsers extrahiert. Im folgenden Kapitel werden daher sowohl die verwendeten Datenquellen in den Abschnitten 3.1 bis 3.3 als auch der entwickelte Parser in 3.4 in seiner Vorgehensweise näher beschrieben.
+
+\section{Codebase}
+Die verwendete Codebase ist die der Firma CODESYS, bei der diese Arbeit verfasst wurde. Sie besteht aus verschiedenen Frontend und Laufzeitsystem Teilen, die verschiedenste Dateitypen haben. So wird der Backend-Bereich, auf den sich hier fokussiert wird überwiegend in C geschrieben. Somit ist er nicht direkt an das objektorientierte System, welches in Sprachen wie C++ vorliegt, gebunden.\\
+Dieser Umstand beeinflusst die Auswahl der zu untersuchenden Metriken stark, da objektorientierte Metriken wie beispielsweise die Vererbungstiefe oder die Anzahl der erbenden Klassen nicht erhoben werden können. 
+Zudem folgt die Struktur einem modularen Aufbau. Das bedeutet, dass jede Datei einen gewissen Zweck verfolgt und als eigenes Softwaremodul fungiert.   
+Die untersuchte historische Version V3.5.18.0 umfasst circa 37450 Dateien, von denen ungefähr 3450 C-Dateien und damit für die Vorhersage relevant sind.
+Die Codemetriken wie LOC und McCabes Komplexität werden hieraus entnommen.
+
+\section{Versionierungssoftware}
+Eine Versionierungssoftware ist ein Werkzeug, welches ermöglicht in einer Software verschiedene Versionen des Codes verwalten zu können. Eine Version beziehungsweise ein Stand der Software wird als Revision bezeichnet und entsteht, sobald ein Entwickler seinen Stand auf die Verwaltungssoftware hochlädt, einen sogenannten Commit durchführt.\\
+Unter dem breiten Angebot an verschiedenen Programmen wurde sich aufgrund der firmeninternen Richtlinien und der historisch bedingten Nutzung für Subversion(SVN) entschieden.\\
+Apache Subversion ist 2000 veröffentlicht worden. Es ist ein Open-Source-Projekt, welches sowohl für die breite Masse von Privatnutzern als auch für die Industrie zur Verfügung gestellt wurde. Es befindet sich momentan in der Version 1.14.5.\\
+\\
+Für die Untersuchung wurde ein Intervall gewählt, das den Umfang einer Version hat. Für die Version 18 entspricht das in etwa 2000 Revisions und einem zeitlichen Rahmen von ungefähr einem Jahr.\\
+Die Versionierungssoftware wird genutzt, um die in 2.4.2 erwähnten Prozessmetriken zu extrahieren.   
+
+
+\section{Bugtrackingsoftware}
+Bugtracking Software ist dazu da, um Bugs in einer Software zu dokumentieren und infolgedessen zu lösen.\\
+Das gewählte Tool hierfür ist Jira. Bei Jira handelt es sich eigentlich um keine reine Bugtrackingsoftware, sondern vielmehr um ein agiles Projektmanagement Tool, bei welchem der Vorgang der Softwareentwicklung dokumentiert wird. Sie findet vor allem Verwendung im Scrum-Modell. Es werden sogenannte Issues angelegt, die in verschiedene Kategorien eingeteilt und auf einem Issue Board abgearbeitet werden.
+Die relevanten Kategorien für diese Arbeit sind Bug und Regression. Ein Regression-Issue bezeichnet hier einen Bug in der nächsten zu veröffentlichenden Version, der bereits vor der Veröffentlichung gefunden wird. Die anderen wichtigen Eigenschaften sind die Affects-Version, also die Version, in der der Bug zum ersten Mal gemeldet wird und die Überkategorie des Projekts, welches untersucht wird. Die Affects-Version stimmt mit der zu untersuchenden Version überein. Das Projekt, welches untersucht wurde, wurde gewählt, weil es ein Produkt der Abteilung ist, in dem die Arbeit verfasst wurde. 
+Aus der Bugtracking Software wird die tatsächliche Klassifizierung entnommen, also ob eine Datei tatsächlich einen Bug beinhaltet oder nicht. 
+
+\section{Parser}
+Beim Parser, der zur Entnahme der Metriken verwendet wird, handelt es sich um ein Python Skript, welches schrittweise pro Revision vorgeht.\\
+Als erster Schritt wird, mithilfe des Kommandozeilenbefehls \texttt{svn log -r x:y} für einen definierten Zeitraum von Revision x bis Revision y das Protokoll extrahiert und pro Revision durchiteriert. Die Grenzen werden durch das \texttt{-r} definiert. Die Ausgabe sieht aus, wie in Abbildung 3.1 zu sehen ist.
+\\
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{svn_log_beispiel.png}
+    \captionof{figure}{Verallgemeinerte Ausgabe des \texttt{svn log} Befehls pro Revision}
+\end{figure}
+\\ 
+Die gestrichelte Linie ist Teil des Protokolls und dient als Abgrenzung zwischen den Revisions. Um die Metriken nun zu extrahieren, wird pro Datei, die im Changed Paths Teil steht, die Anzahl, wie oft sie dort auftritt, gezählt. Dazu kommt die Anzahl der verschiedenen Entwickler, die mitgewirkt haben.\\
+Das Kennzeichen in der Abbildung hat drei verschiedene Ausprägungen: M (modfied), A (added) und D (deleted). Diese bedeuten, dass eine Veränderung, ein Hinzufügen beziehungsweise ein Löschen einer Datei stattgefunden hat. Diese Kennzeichen werden beim Parsen nicht unterschieden, sondern zählen gleichermaßen als Veränderung und folglich gleich gezählt.\\
+Da das extrahierte Logfile als Text-Datei vorliegt, iteriert sie  der Parser Zeile für Zeile durch. Um die Werte auszulesen wird das \texttt{re} Paket inkludiert, welches die Nutzung regulärer Ausdrücke zulässt, um beispielsweise Strings mit ihnen zu vergleichen.\\
+Das Exportieren der Bugdaten aus Jira, erfolgt mithilfe des \texttt{jira} Pakets. Dessen Output ist eine Liste an Issue IDs der Bug beziehungsweise Revision Punkte.\\
+Ein generelles Problem der Nutzung der vorhandenen Software ist, dass Jira und SVN keine Möglichkeit besitzen, um einen direkten Zusammenhang zwischen Revision und Bugpunkt herzustellen. Dieses Problem konnte dank der firmeninternen Commit-Message Richtlinie umgangen werden, die es vorgibt, am Anfang der Commit-Message den bearbeiteten Jira Issue anzugeben. Da die Entwickler der Firma sich an diese Richtlinie halten, kann der fehlende Bezug durch Parsen der Message hergestellt werden. Rein für diesen Zweck wurde die Bugliste aus Jira exportiert. Um auch jene Bugs einzubinden, die  nach Release auftreten, wird nun der svn Log über den kompletten Zeitraum seit der Version 3.5.18 ausgewertet.\\
+Die extrahierten Metriken werden in einer Liste von Objekten gespeichert. Zudem erfolgt pro Objekt das Speichern des Dateipfades, welcher für die Extraktion der Codemetriken im folgenden Schritt wichtig ist.\\    
+Ein Programms namens \texttt{lizard} ermittelt die Codemetriken. Dafür wird die Objektliste aus dem vorherigen Schritt durchiteriert und für jeden Eintrag der Befehl
+\begin{center} 
+    \texttt{lizard <Pfad>}
+\end{center} 
+ausgeführt, um den Output zu erhalten, der in Abbildung 3.2 zu sehen ist.\\  
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{lizard_bsp.png}
+    \captionof{figure}{Verallgemeinerte Ausgabe des \texttt{lizard} Befehls pro}
+\end{figure}
+\\
+Dieser wird, erneut per regulärem Ausdruck, nach den Codemetriken durchsucht, welche dann auch in die Datenstruktur aufgenommen werden.\\ 
+Um die im nächsten Abschnitt folgende Untersuchung durchzuführen, folgt eine Übertragung der fertig gefüllten Datenstruktur in das json-Format.\\ 
+In dem untersuchten Zeitabschnitt wurden 876 Dateien verändert. Diese hatten einen Umfang von ca. 735000 Zeilen, die höchste Anzahl an Entwicklern, die bei einer Datei mitgewirkt haben, war 8 und die höchste Commitanzahl war 43.
